@@ -12,9 +12,13 @@ const links = getCategoryLinks(categories, '');
 ---
 
 <Layout title={`全部分类 | ${seoConfig.title}`}>
-  <TwoColumnLayout>
-    <Cover slot="cover" title="全部分类" />
-    <HomeSider slot="sider" />
-    <CategoryList categories={categories} countMap={countMap} totalCount={links.length ?? 0} />
-  </TwoColumnLayout>
+    <TwoColumnLayout>
+        <Cover slot="cover" title="全部分类" />
+        <HomeSider slot="sider" />
+        <CategoryList
+            categories={categories}
+            countMap={countMap}
+            totalCount={links.length ?? 0}
+        />
+    </TwoColumnLayout>
 </Layout>

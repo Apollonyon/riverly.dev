@@ -35,13 +35,16 @@ export function TableOfContents({ defaultExpanded = false, enableNumbering = tru
   });
 
   // Handle heading click - scroll to heading and update expand state with accordion behavior
-  const handleHeadingClick = useHeadingClickHandler({ headings, setExpandedIds });
+  const handleHeadingClick = useHeadingClickHandler({
+    headings,
+    setExpandedIds,
+  });
 
   // Empty state
   if (headings.length === 0) {
     return (
       <div className="py-6 text-center text-muted-foreground">
-        <div className="text-sm">暂无目录</div>
+        <div className="text-sm">No Table of Contents</div>
       </div>
     );
   }
@@ -49,7 +52,7 @@ export function TableOfContents({ defaultExpanded = false, enableNumbering = tru
   return (
     <nav
       className={`toc-container max-h-[90dvh] overflow-auto ${enableNumbering ? '' : 'toc-no-numbering'}`}
-      aria-label="文章目录"
+      aria-label="Table of Contents"
     >
       <div className="space-y-1 pr-2">
         <HeadingList

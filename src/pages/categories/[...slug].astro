@@ -27,10 +27,15 @@ const { categories: allCategories, countMap } = await getCategoryList();
 const displayCategories = category ? [category] : allCategories;
 ---
 
-<Layout title={`分类 - ${category?.name} | ${seoConfig.title}`}>
-  <TwoColumnLayout>
-    <Cover slot="cover" title={`分类于"${category?.name}"的文章`} />
-    <HomeSider slot="sider" />
-    <CategoryPostList rootCategory={category} categories={displayCategories} countMap={countMap} />
-  </TwoColumnLayout>
+<Layout title={`Category - ${category?.name} | ${seoConfig.title}`}>
+    <TwoColumnLayout>
+        {/* Change: "Articles in [Category Name]" */}
+        <Cover slot="cover" title={`Articles in "${category?.name}"`} />
+        <HomeSider slot="sider" />
+        <CategoryPostList
+            rootCategory={category}
+            categories={displayCategories}
+            countMap={countMap}
+        />
+    </TwoColumnLayout>
 </Layout>

@@ -72,26 +72,31 @@ export function SeriesNavigation({ prevPost, nextPost, className }: SeriesNaviga
             'flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 transition-colors',
             'text-muted-foreground text-xs hover:bg-accent hover:text-primary',
           )}
-          title="回到顶部"
-          aria-label="回到顶部"
+          title="Back to Top"
+          aria-label="Back to Top"
           suppressHydrationWarning
         >
           <RiArrowUpSLine className="h-4 w-4" />
-          回到顶部
+          Back to Top
         </button>
         <button
           type="button"
-          onClick={() => window.scrollTo({ top: document.body.scrollHeight, behavior: scrollBehavior })}
+          onClick={() =>
+            window.scrollTo({
+              top: document.body.scrollHeight,
+              behavior: scrollBehavior,
+            })
+          }
           className={cn(
             'flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 transition-colors',
             'text-muted-foreground text-xs hover:bg-accent hover:text-primary',
           )}
-          title="滚到底部"
-          aria-label="滚到底部"
+          title="Scroll to Bottom"
+          aria-label="Scroll to Bottom"
           suppressHydrationWarning
         >
           <RiArrowDownSLine className="h-4 w-4" />
-          滚到底部
+          Scroll to Bottom
         </button>
       </div>
     </div>

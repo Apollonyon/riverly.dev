@@ -1,276 +1,281 @@
 # astro-koharu
 
+### TODO English translation
+- [x] Add UI Translation
+- [ ] Translate all documentation
+- [ ] Translate Koharu tool
+- [x] Translate README.md
 ![](https://r2.cosine.ren/i/2026/01/94383107ba4586f773938ed4dae34ff1.webp)
 
-一个萌系 / 二次元 / 粉蓝配色的博客主题，适合 ACG、前端、手账向个人站，性能优异。
+A cute / anime-style / pink-blue themed blog template with excellent performance, perfect for ACG, frontend, and journal-style personal sites.
 
-> 命名灵感来源于 “小春日和”（こはるびより）指的是晚秋到初冬这段时期，持续的一段似春天般温暖的晴天。也就是中文中的"小阳春"。
+> The name is inspired by "Koharubiyori" (小春日和), which refers to the warm, spring-like sunny days that persist from late autumn to early winter, also known as "Indian Summer" in English.
 
-博客整体设计灵感来自 Hexo 的 [Shoka](https://shoka.lostyu.me/computer-science/note/theme-shoka-doc/) 主题，用更现代的技术栈打造属于你的个人博客。
+The overall design is inspired by the Hexo [Shoka](https://shoka.lostyu.me/computer-science/note/theme-shoka-doc/) theme, built with a modern tech stack to create your personal blog.
 
-本仓库已清理为示例仓库，主题开发者的博客可查看 https://blog.cosine.ren/ 喜欢的话欢迎 star ～
+This repository has been cleaned up as an example repository. The theme developer's blog can be found at https://blog.cosine.ren/. If you like it, feel free to star ～
 
-持续迭代中
+Continuously iterating
 
-- 基于 **Astro**，静态输出，加载轻快
-- 萌系 / 二次元 / 粉蓝配色，适合 ACG、前端、手账向个人站
-- 支持多分类、多标签，但不会强迫你用复杂信息架构
-- 尽可能的减少性能开销
-- 使用 pagefind 实现无后端的全站搜索
-- LQIP（低质量图片占位符），图片加载前显示渐变色占位
+- Built on **Astro**, static output, fast loading
+- Cute / anime-style / pink-blue color scheme, suitable for ACG, frontend, and journal-style personal sites
+- Supports multiple categories and tags without forcing complex information architecture
+- Minimizes performance overhead as much as possible
+- Implements backend-free full-site search using pagefind
+- LQIP (Low Quality Image Placeholder) displays gradient placeholders before images load
 
-![演示图1](https://r2.cosine.ren/i/2025/12/417b098dffce2ced9c0ff6009e5213df.gif)
+![Demo Image 1](https://r2.cosine.ren/i/2025/12/417b098dffce2ced9c0ff6009e5213df.gif)
 
-[性能优异](https://pagespeed.web.dev/analysis/https-blog-cosine-ren/w6qzrwbp9b?hl=zh-cn&form_factor=desktop)：目标是 PC 的全绿，但是随着功能迭代不可避免的需要反复检查！
+[Excellent Performance](https://pagespeed.web.dev/analysis/https-blog-cosine-ren/w6qzrwbp9b?hl=zh-cn&form_factor=desktop): The goal is all-green scores on PC, but with feature iterations, repeated checks are inevitable!
 
-![性能优化](https://r2.cosine.ren/i/2025/12/e93f40c340a626c4ab72212a84cf6d5d.webp)
+![Performance Optimization](https://r2.cosine.ren/i/2025/12/e93f40c340a626c4ab72212a84cf6d5d.webp)
 
-可在此进行博客的[反馈](https://cos.featurebase.app/)以及查看 Roadmap，当然更欢迎在 issue 区域提 issue，不过这毕竟是个人项目，喜欢的也欢迎 fork 出去改。
+You can provide [feedback](https://cos.featurebase.app/) and view the roadmap here. Of course, you're more welcome to submit issues in the issue section. However, this is a personal project after all, so feel free to fork it if you like.
 
 ![](https://r2.cosine.ren/i/2026/01/f1c239b4adf7771f10b954c389d87a74.webp)
 ![](https://r2.cosine.ren/i/2026/01/c962f82503abf68eb1f21b835873f241.webp)
 
-## 部署
+## Deployment
 
-### Vercel 一键部署
+### One-Click Deploy with Vercel
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/cosZone/astro-koharu&project-name=astro-koharu&repository-name=astro-koharu)
 
-### Docker 部署
+### Docker Deployment
 
-也可以通过 docker / docker-compose 运行一个带 Nginx 的容器：
+You can also run a container with Nginx via docker / docker-compose:
 
-1. 编辑 `config/site.yaml`，配置 `comment.remark42` 和 `analytics.umami` 部分。
-2. 执行 `./docker/rebuild.sh`，脚本会自动停止旧容器并重新构建/启动。
+1. Edit `config/site.yaml` to configure the `comment.remark42` and `analytics.umami` sections.
+2. Run `./docker/rebuild.sh`, the script will automatically stop old containers and rebuild/restart.
 
-> 想自定义环境文件位置或跳过 `docker compose down`，可在运行脚本时设置 `ENV_FILE=/path/to/.env` 或 `SKIP_DOWN=true`。
+> To customize environment file location or skip `docker compose down`, set `ENV_FILE=/path/to/.env` or `SKIP_DOWN=true` when running the script.
 
-若需要手动运行 Compose，可在仓库根目录执行：
+To manually run Compose, execute in the repository root directory:
 
 ```bash
 docker compose --env-file ./.env -f docker/docker-compose.yml up -d --build
 ```
 
-### 本地开发
+### Local Development
 
-1. 克隆项目到本地
+1. Clone the project locally
 
 ```bash
 git clone https://github.com/cosZone/astro-koharu
 ```
 
-2. 进入项目目录并安装依赖
+2. Enter the project directory and install dependencies
 
 ```bash
 cd astro-koharu
 pnpm i
 ```
 
-3. 启动项目
+3. Start the project
 
 ```bash
 pnpm dev
 ```
 
-## 功能特性
+## Features
 
-- 基于 Astro 5.x，静态站点生成，性能优异
-- 优雅的深色/浅色主题切换
-- 基于 Pagefind 的无后端全站搜索
-- **可更换评论系统**：支持 Waline（推荐）、Giscus、Remark42 三种评论组件，配置文件一键切换，主题自动跟随
-- 完整的 Markdown 增强功能（GFM、代码高亮、自动目录、Mermaid 图表、Infographic 信息图）
-- 灵活的多级分类与标签系统
-- [可开关] 多系列文章支持（周刊、书摘等自定义系列，支持自定义 URL slug）
-  > 💡 **说明**：featuredSeries 适合文章数量较多的分类，将其从首页主列表分离以避免刷屏。系列文章仅最新一篇在首页高亮，其余通过系列专属页面访问，但在归档、分类、标签等页面仍正常展示。
-- 响应式设计
-- 草稿与置顶功能
-- 阅读进度条与阅读时间估算
-- 智能目录导航，支持 CSS 计数器自动编号（可按文章关闭）
-- 移动端文章阅读头部（显示当前章节标题、圆形阅读进度、可展开目录）
-- 友链系统与归档页面
-- RSS 订阅支持
-- 支持 LQIP：图片加载前显示渐变色占位，提升视觉体验
-- [可开关] 基于语义相似度的智能文章推荐系统，使用 [transformers.js](https://huggingface.co/docs/transformers.js) 在本地生成文章嵌入向量，计算文章间的语义相似度
-- [可开关] AI 自动摘要生成，自动生成摘要。
-- [可开关] 圣诞特辑：包含雪花飘落、圣诞配色、圣诞帽装饰、灯串装饰等节日氛围效果
-- 无后端站点公告系统：可通过配置文件管理公告，支持时间控制、多条公告堆叠、自定义颜色、hover 已读
-- 有样式的 [RSS](https://blog.cosine.ren/rss.xml) 订阅源链接
-- **Koharu CLI**：交互式命令行工具，支持备份/还原、内容生成、备份管理
+- Based on Astro 5.x, static site generation, excellent performance
+- Elegant dark/light theme switching
+- Backend-free full-site search based on Pagefind
+- **Switchable Comment System**: Supports Waline (recommended), Giscus, and Remark42 comment components with one-click switching in config, theme auto-follows
+- Complete Markdown enhancements (GFM, code highlighting, auto TOC, Mermaid diagrams, Infographic)
+- Flexible multi-level category and tag system
+- [Toggleable] Multi-series article support (weekly, book excerpts, and other custom series with custom URL slugs)
+  > 💡 **Note**: featuredSeries is suitable for categories with many articles, separating them from the homepage main list to avoid flooding. Only the latest article in a series is highlighted on the homepage, others are accessed through the series-specific page, but still displayed normally in archives, categories, tags, etc.
+- Responsive design
+- Draft and pinned post functionality
+- Reading progress bar and reading time estimation
+- Smart TOC navigation with CSS counter auto-numbering (can be disabled per article)
+- Mobile article reading header (shows current section title, circular reading progress, expandable TOC)
+- Friend links system and archive page
+- RSS feed support
+- LQIP support: displays gradient placeholders before images load, enhancing visual experience
+- [Toggleable] Smart article recommendation system based on semantic similarity, using [transformers.js](https://huggingface.co/docs/transformers.js) to generate article embedding vectors locally and calculate semantic similarity between articles
+- [Toggleable] AI automatic summary generation
+- [Toggleable] Christmas Special: includes snowflakes, Christmas colors, Santa hat decorations, light string decorations and other festive effects
+- Backend-free site announcement system: manage announcements via config file, supports time control, multiple announcement stacking, custom colors, hover-to-read
+- Styled [RSS](https://blog.cosine.ren/rss.xml) feed links
+- **Koharu CLI**: Interactive command-line tool supporting backup/restore, content generation, and backup management
 
 ## Koharu CLI
 
-博客自带交互式 CLI 工具，方便管理博客内容：
+The blog comes with an interactive CLI tool for easy blog management:
 
 ```bash
-pnpm koharu              # 交互式主菜单
-pnpm koharu new          # 新建内容（文章/友链）
-pnpm koharu backup       # 备份博客内容和配置
-pnpm koharu restore      # 从备份恢复
-pnpm koharu update       # 更新主题
-pnpm koharu generate     # 生成内容资产 (LQIP, 相似度, AI 摘要)
-pnpm koharu clean        # 清理旧备份
-pnpm koharu list         # 查看所有备份
+pnpm koharu              # Interactive main menu
+pnpm koharu new          # Create new content (post/friend link)
+pnpm koharu backup       # Backup blog content and config
+pnpm koharu restore      # Restore from backup
+pnpm koharu update       # Update theme
+pnpm koharu generate     # Generate content assets (LQIP, similarities, AI summaries)
+pnpm koharu clean        # Clean old backups
+pnpm koharu list         # View all backups
 ```
 
-### 新建内容
+### Create New Content
 
-快速创建博客文章和友链：
+Quickly create blog posts and friend links:
 
 ```bash
-# 交互式选择创建类型
+# Interactive selection of creation type
 pnpm koharu new
 
-# 或直接指定类型
-pnpm koharu new post     # 新建博客文章（交互式输入标题、分类、标签等）
-pnpm koharu new friend   # 新建友情链接（自动追加到 config/site.yaml）
+# Or specify type directly
+pnpm koharu new post     # Create new blog post (interactive input for title, category, tags, etc.)
+pnpm koharu new friend   # Create new friend link (auto-appends to config/site.yaml)
 ```
 
-**新建文章功能**：
+**New Post Features**:
 
-- 自动生成拼音 slug
-- 选择已有分类
-- 支持多标签
-- 检查文件重复
-- 自动创建 frontmatter
+- Auto-generate pinyin slug
+- Select from existing categories
+- Support multiple tags
+- Check for duplicate files
+- Auto-create frontmatter
 
-**新建友链功能**：
+**New Friend Link Features**:
 
-- 交互式输入友站信息
-- 自动追加到配置文件
-- 保留 YAML 格式和注释
+- Interactive input for friend site information
+- Auto-append to config file
+- Preserve YAML format and comments
 
-### 备份与还原
+### Backup and Restore
 
-更新主题前，使用 CLI 备份你的个人内容：
+Before updating the theme, use CLI to backup your personal content:
 
 ```bash
-# 基础备份（博客文章、配置、头像、.env）
+# Basic backup (blog posts, config, avatar, .env)
 pnpm koharu backup
 
-# 完整备份（包含所有图片和生成的资产）
+# Full backup (includes all images and generated assets)
 pnpm koharu backup --full
 
-# 还原最新备份
+# Restore latest backup
 pnpm koharu restore --latest
 
-# 预览将要还原的文件（不实际还原）
+# Preview files to be restored (dry run, doesn't actually restore)
 pnpm koharu restore --dry-run
 ```
 
-### 更新主题
+### Update Theme
 
-使用 CLI 自动更新主题（会自动备份 → 拉取 → 合并 → 安装依赖）：
+Use CLI to automatically update theme (auto backup → pull → merge → install dependencies):
 
 ```bash
-# 完整更新流程（默认会先备份）
+# Complete update process (backs up by default)
 pnpm koharu update
 
-# 仅检查更新
+# Check for updates only
 pnpm koharu update --check
 
-# 跳过备份直接更新
+# Update without backup
 pnpm koharu update --skip-backup
 
-# 更新到指定版本
+# Update to specific version
 pnpm koharu update --tag v2.1.0
 
-# 使用 rebase 模式（重写历史，强制备份）
+# Use rebase mode (rewrites history, forces backup)
 pnpm koharu update --rebase
 
-# 预览 rebase 操作（不实际执行）
+# Preview rebase operation (dry run)
 pnpm koharu update --rebase --dry-run
 ```
 
-> **💡 更新说明：** 默认使用 **squash merge** 方式更新，将上游所有提交压缩为单个提交，保持你的提交历史干净线性。
+> **💡 Update Note:** By default uses **squash merge** to update, compressing all upstream commits into a single commit, keeping your commit history clean and linear.
 
-### 内容生成
+### Content Generation
 
 ```bash
-# 交互式选择生成类型
+# Interactive selection of generation type
 pnpm koharu generate
 
-# 或直接指定类型
-pnpm koharu generate lqips        # 生成 LQIP 图片占位符
-pnpm koharu generate similarities # 生成相似度向量
-pnpm koharu generate summaries    # 生成 AI 摘要
-pnpm koharu generate all          # 生成全部
+# Or specify type directly
+pnpm koharu generate lqips        # Generate LQIP image placeholders
+pnpm koharu generate similarities # Generate similarity vectors
+pnpm koharu generate summaries    # Generate AI summaries
+pnpm koharu generate all          # Generate all
 ```
 
-## 配置说明
+## Configuration
 
-博客配置统一使用 **`config/site.yaml`** 文件管理，包括：
+Blog configuration is unified using the **`config/site.yaml`** file, including:
 
-- 站点基本信息（标题、副标题、作者等）
-- 社交媒体链接
-- 导航菜单
-- 特色分类和周刊配置
-- 分类映射（中文分类名 → URL slug）
-- 友链列表
-- 公告系统
-- **评论系统**（Waline / Giscus / Remark42，推荐使用 Waline）
-- 数据统计（Umami）
-- 圣诞特辑开关
+- Site basic information (title, subtitle, author, etc.)
+- Social media links
+- Navigation menu
+- Featured categories and weekly configuration
+- Category mapping (Chinese category names → URL slugs)
+- Friend links list
+- Announcement system
+- **Comment System** (Waline / Giscus / Remark42, Waline recommended)
+- Analytics (Umami)
+- Christmas Special toggle
 
-详细配置说明请参考文档。
+Please refer to the documentation for detailed configuration instructions.
 
-### 评论系统切换
+### Comment System Switching
 
-在 `config/site.yaml` 中通过 `comment.provider` 字段一键切换评论系统：
+Switch comment systems with one click via the `comment.provider` field in `config/site.yaml`:
 
 ```yaml
 comment:
   provider: waline # 'waline' | 'giscus' | 'remark42' | 'none'
   waline:
     serverURL: https://your-waline-server.vercel.app
-    # ... 其他配置
+    # ... other configs
 ```
 
-**推荐使用 Waline**：自部署简单、功能丰富（Markdown、表情、邮件通知）、带访问量统计。详细配置请参考[完整使用指南](/src/content/blog/tools/astro-koharu-guide.md#如何添加评论功能)。
+**Waline is Recommended**: Easy self-deployment, feature-rich (Markdown, emojis, email notifications), includes page view statistics. For detailed configuration, refer to the [Complete Usage Guide](/src/content/blog/tools/astro-koharu-guide.md#如何添加评论功能).
 
-## 文档
+## Documentation
 
-- **[快速开始](./GETTING-STARTED.md)** - 启动你的博客
-- **[更新主题](./GETTING-STARTED.md#7-更新主题)** - 如何安全地更新到新版本
-- **[完整使用指南](./src/content/blog/tools/astro-koharu-guide.md)** - 所有功能的详细配置和使用方法
+- **[Quick Start](./GETTING-STARTED.md)** - Launch your blog
+- **[Update Theme](./GETTING-STARTED.md#7-更新主题)** - How to safely update to new versions
+- **[Complete Usage Guide](./src/content/blog/tools/astro-koharu-guide.md)** - Detailed configuration and usage for all features
 
-## 特色功能演示图片
+## Feature Showcase Images
 
-- 图片加载前显示渐变色占位，提升视觉体验 - [介绍文章](https://blog.cosine.ren/post/astro-lqip-implementation)
+- Displays gradient placeholders before images load, enhancing visual experience - [Introduction Article](https://blog.cosine.ren/post/astro-lqip-implementation)
   ![LQIP](https://r2.cosine.ren/i/2025/12/40e44c8ac166183d5f823d7aa81fa792.webp)
-- 使用 view-transition 实现的流畅的深色模式切换主题过渡动画。
-  ![主题过渡动画](https://r2.cosine.ren/i/2025/12/418c7602ce115660bed9db66739370d5.gif)
-- Markdown 增强 - 链接嵌入功能 - [示例](https://blog.cosine.ren/post/my-claude-code-record-2)
-  ![链接嵌入功能](https://r2.cosine.ren/i/2026/01/6804aa167fd4cf7022a9b511d52017ce.webp)
-- Markdown 增强 - 使用 [@antv/infographic](https://github.com/antvis/Infographic) 创建各种精美的信息图表。
-  [Infographic 信息图指南](https://koharu.cosine.ren/post/infographic-guide)
-  ![信息图语法](https://r2.cosine.ren/i/2026/01/581893e18557bcb837177cb2d6fb7af7.webp)
-- 有样式的 RSS 订阅源链接 - [示例](https://blog.cosine.ren/rss.xml)
-  ![RSS 订阅源链接](https://r2.cosine.ren/i/2026/01/4476f67d1acea2e0991cc70d1d3cf6a1.webp)
-- 公告系统
-  ![公告系统](https://r2.cosine.ren/i/2026/01/a4660955f52438b3cc2d21bdc931bbd4.gif)
+- Smooth dark mode switching theme transition animation using view-transition.
+  ![Theme Transition Animation](https://r2.cosine.ren/i/2025/12/418c7602ce115660bed9db66739370d5.gif)
+- Markdown Enhancement - Link Embedding Feature - [Example](https://blog.cosine.ren/post/my-claude-code-record-2)
+  ![Link Embedding Feature](https://r2.cosine.ren/i/2026/01/6804aa167fd4cf7022a9b511d52017ce.webp)
+- Markdown Enhancement - Create various beautiful infographics using [@antv/infographic](https://github.com/antvis/Infographic).
+  [Infographic Guide](https://koharu.cosine.ren/post/infographic-guide)
+  ![Infographic Syntax](https://r2.cosine.ren/i/2026/01/581893e18557bcb837177cb2d6fb7af7.webp)
+- Styled RSS feed links - [Example](https://blog.cosine.ren/rss.xml)
+  ![RSS Feed Link](https://r2.cosine.ren/i/2026/01/4476f67d1acea2e0991cc70d1d3cf6a1.webp)
+- Announcement System
+  ![Announcement System](https://r2.cosine.ren/i/2026/01/a4660955f52438b3cc2d21bdc931bbd4.gif)
 
-## 使用本主题的博客
+## Blogs Using This Theme
 
-> 学习[纸鹿的博客](https://github.com/L33Z22L11/blog-v3)，我也弄一个放谁在用我的主题的区域。\
-> 欢迎加入 Q 群 598022684 进行讨论，或者在我的[前端频道](https://t.me/cosine_front_end)的评论区群聊讨论。
+> Following [Paper Deer's Blog](https://github.com/L33Z22L11/blog-v3), I've also created a section for who's using my theme.\
+> Welcome to join QQ group 598022684 for discussion, or chat in the comments section of my [Frontend Channel](https://t.me/cosine_front_end).
 
-| 博客名称                                  | 作者       | 仓库                                                            | 特色功能 or 备注             |
-| ----------------------------------------- | ---------- | --------------------------------------------------------------- | ---------------------------- |
-| **[余弦の博客](http://blog.cosine.ren/)** | **cosine** | [cosZone/astro-koharu](https://github.com/cosZone/astro-koharu) | 本主题                       |
-| [雪花的博客](https://xhblog.top/)         | XueHua-s   | [XueHua-s/astro-snow](https://github.com/XueHua-s/astro-snow)   | 精简了很多功能，增加了起始页 |
+| Blog Name                                     | Author     | Repository                                                      | Features or Notes                                            |
+| --------------------------------------------- | ---------- | --------------------------------------------------------------- | ------------------------------------------------------------ |
+| **[Cosine's Blog](http://blog.cosine.ren/)** | **cosine** | [cosZone/astro-koharu](https://github.com/cosZone/astro-koharu) | This theme                                                   |
+| [Snowflake's Blog](https://xhblog.top/)       | XueHua-s   | [XueHua-s/astro-snow](https://github.com/XueHua-s/astro-snow)   | Simplified many features, added a start page                 |
 
-## 🙏 鸣谢
+## 🙏 Acknowledgments
 
-使用字体[寒蝉全圆体](https://chinese-font.netlify.app/zh-cn/fonts/hcqyt/ChillRoundFRegular)
+Using the font [ChillRound Regular](https://chinese-font.netlify.app/zh-cn/fonts/hcqyt/ChillRoundFRegular)
 
-感谢以下项目对 astro-koharu 的开发提供的灵感及参考：
+Thanks to the following projects for inspiration and reference in the development of astro-koharu:
 
 - [mx-space](https://github.com/mx-space)
-- [Hexo 主题 Shoka](https://shoka.lostyu.me/computer-science/note/theme-shoka-doc/)
+- [Hexo Theme Shoka](https://shoka.lostyu.me/computer-science/note/theme-shoka-doc/)
 - [waterwater.moe](https://github.com/lawvs/lawvs.github.io)
 - [yfi.moe](https://github.com/yy4382/yfi.moe)
 - [4ark.me](https://github.com/gd4Ark/gd4Ark.github.io)
-- [纸鹿摸鱼处](https://blog.zhilu.site/)
+- [Paper Deer's Fishing Spot](https://blog.zhilu.site/)
 
 ...
 

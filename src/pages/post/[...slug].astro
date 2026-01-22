@@ -87,50 +87,76 @@ if (post.data.description) {
 ---
 
 <Layout
-  title={`${post.data.title}${categoryStr} | ${siteConfig.title}`}
-  description={finalDescription}
-  siderType={HomeSiderType.POST}
-  post={post}
+    title={`${post.data.title}${categoryStr} | ${siteConfig.title}`}
+    description={finalDescription}
+    siderType={HomeSiderType.POST}
+    post={post}
 >
-  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  <TwoColumnLayout post={post}>
-    <Cover slot="cover" data={post} />
-    <HomeSider slot="sider" type={HomeSiderType.POST} post={post} />
-    <div class={`shadow-box bg-gradient-start flex flex-col gap-2 ${CONTENT_PADDING.standard}`}>
-      <!-- Breadcrumb Navigation -->
-      <nav class="text-muted-foreground flex items-center gap-2 text-sm">
-        <div class="flex items-center gap-1">
-          <!-- Home Icon and Link -->
-          <Icon name="fa6-solid:house-chimney" class="h-4 w-4" />
-          <a href="/" aria-label="返回首页">
-            <span class="hover:text-blue transition-colors duration-300">首页</span>
-          </a>
+    <script
+        is:inline
+        slot="head"
+        type="application/ld+json"
+        set:html={JSON.stringify(jsonLd)}
+    />
+    <TwoColumnLayout post={post}>
+        <Cover slot="cover" data={post} />
+        <HomeSider slot="sider" type={HomeSiderType.POST} post={post} />
+        <div
+            class={`shadow-box bg-gradient-start flex flex-col gap-2 ${CONTENT_PADDING.standard}`}
+        >
+            {/* Breadcrumb Navigation */}
+            <nav class="text-muted-foreground flex items-center gap-2 text-sm">
+                <div class="flex items-center gap-1">
+                    <Icon name="fa6-solid:house-chimney" class="h-4 w-4" />
+                    {/* Fixed: aria-label for Home */}
+                    <a href="/" aria-label="Back to Home">
+                        <span
+                            class="hover:text-blue transition-colors duration-300"
+                            >Home</span
+                        >
+                    </a>
+                </div>
+
+                {/* Category Breadcrumbs Loop */}
+                {
+                    breadcrumbCategories.map((category, index) => (
+                        <>
+                            <Icon
+                                name="ri:arrow-right-s-line"
+                                class="text-muted-foreground/60 h-4 w-4"
+                            />
+                            <a
+                                href={category.link}
+                                class={`hover:text-blue transition-colors duration-300 ${
+                                    index === breadcrumbCategories.length - 1
+                                        ? "text-primary bg-primary/10 hover:text-primary hover:bg-primary/20 rounded-full px-2.5 py-1"
+                                        : ""
+                                }`}
+                                aria-label={`View ${category.name} category`}
+                            >
+                                {category.name}
+                            </a>
+                        </>
+                    ))
+                }
+            </nav>
+
+            {/* Summary Panel */}
+            {
+                summaryText && summarySource && (
+                    <SummaryPanel
+                        client:visible
+                        summary={summaryText}
+                        source={summarySource}
+                        className="mt-2"
+                    />
+                )
+            }
+
+            <article class="prose md:prose-sm dark:prose-invert">
+                <CustomContent Content={Content} />
+            </article>
+            <Comment />
         </div>
-        <!-- Category Breadcrumbs -->
-        {
-          breadcrumbCategories.map((category, index) => (
-            <>
-              <Icon name="ri:arrow-right-s-line" class="text-muted-foreground/60 h-4 w-4" />
-              <a
-                href={category.link}
-                class={`hover:text-blue transition-colors duration-300 ${index === breadcrumbCategories.length - 1 ? 'text-primary bg-primary/10 hover:text-primary hover:bg-primary/20 rounded-full px-2.5 py-1' : ''}`}
-                aria-label={`前往${category.name}分类`}
-              >
-                {category.name}
-              </a>
-            </>
-          ))
-        }
-      </nav>
-      {
-        summaryText && summarySource && (
-          <SummaryPanel client:visible summary={summaryText} source={summarySource} className="mt-2" />
-        )
-      }
-      <article class="prose md:prose-sm dark:prose-invert">
-        <CustomContent Content={Content} />
-      </article>
-      <Comment />
-    </div>
-  </TwoColumnLayout>
+    </TwoColumnLayout>
 </Layout>

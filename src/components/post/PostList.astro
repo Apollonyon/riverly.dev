@@ -21,30 +21,36 @@ const covers = shuffle(defaultCoverList);
 ---
 
 {
-  !posts?.length && (
-    <div class="text-foreground/30 flex flex-col items-center gap-2">
-      <EmptySvg className="fill-foreground/20" />
-      <span>还没有发表文章哦～</span>
-    </div>
-  )
+    !posts?.length && (
+        <div class="text-foreground/30 flex flex-col items-center gap-2">
+            <EmptySvg className="fill-foreground/20" />
+            <span>No articles have been published yet.</span>
+        </div>
+    )
 }
 {
-  posts && posts?.length > 0 && (
-    <>
-      <div class="flex flex-col gap-4">
-        {posts.map((post, index) => (
-          <PostItemCard
-            key={post.id}
-            data={post}
-            showTags={!isSimple}
-            leftClip={index % 2 === 0}
-            randomCover={covers[index % covers.length]}
-            hideCover={isSimple}
-            isSimple={isSimple}
-          />
-        ))}
-      </div>
-      {showPaginator && page && <Paginator page={page} baseUrl={baseUrl} isHomePage={isHomePage} />}
-    </>
-  )
+    posts && posts?.length > 0 && (
+        <>
+            <div class="flex flex-col gap-4">
+                {posts.map((post, index) => (
+                    <PostItemCard
+                        key={post.id}
+                        data={post}
+                        showTags={!isSimple}
+                        leftClip={index % 2 === 0}
+                        randomCover={covers[index % covers.length]}
+                        hideCover={isSimple}
+                        isSimple={isSimple}
+                    />
+                ))}
+            </div>
+            {showPaginator && page && (
+                <Paginator
+                    page={page}
+                    baseUrl={baseUrl}
+                    isHomePage={isHomePage}
+                />
+            )}
+        </>
+    )
 }

@@ -10,109 +10,112 @@ import Search from 'astro-pagefind/components/Search';
 
 <!-- Search Component - will be portal'd into dialog -->
 <div id="search-component-portal">
-  <Search
-    id="search-for-dialog"
-    className="pagefind-ui"
-    uiOptions={{
-      showImages: false,
-      resetStyles: false,
-      translations: {
-        placeholder: '请输入关键词搜索',
-        clear_search: '清空',
-        load_more: '加载更多结果',
-        search_label: '搜索本站',
-        filters_label: '过滤器',
-        zero_results: '没有找到结果',
-        many_results: '[COUNT] 个结果',
-        one_result: '[COUNT] 个结果',
-        alt_search: '没有找到结果。显示 [DIFFERENT_TERM] 的结果',
-        search_suggestion: '没有找到结果。尝试以下搜索：',
-        searching: '搜索 [SEARCH_TERM]...',
-      },
-    }}
-  />
+    <Search
+        id="search-for-dialog"
+        className="pagefind-ui"
+        uiOptions={{
+            showImages: false,
+            resetStyles: false,
+            translations: {
+                placeholder: "Search...",
+                clear_search: "Clear",
+                load_more: "Load more results",
+                search_label: "Search this site",
+                filters_label: "Filters",
+                zero_results: "No results found",
+                many_results: "[COUNT] results",
+                one_result: "[COUNT] result",
+                alt_search:
+                    "No results found. Showing results for [DIFFERENT_TERM] instead",
+                search_suggestion: "No results found. Try searching for:",
+                searching: "Searching for [SEARCH_TERM]...",
+            },
+        }}
+    />
 </div>
 
 <script>
-  function moveSearchToDialog() {
-    const dialogContainer = document.getElementById('search-dialog-container');
-    const searchPortal = document.getElementById('search-component-portal');
-    const searchComponent = document.getElementById('search-for-dialog');
+    function moveSearchToDialog() {
+        const dialogContainer = document.getElementById(
+            "search-dialog-container",
+        );
+        const searchPortal = document.getElementById("search-component-portal");
+        const searchComponent = document.getElementById("search-for-dialog");
 
-    if (!dialogContainer || !searchPortal || !searchComponent) return;
+        if (!dialogContainer || !searchPortal || !searchComponent) return;
 
-    // Check if search component is already in the dialog
-    if (dialogContainer.contains(searchComponent)) return;
+        // Check if search component is already in the dialog
+        if (dialogContainer.contains(searchComponent)) return;
 
-    // Move search component to dialog
-    dialogContainer.appendChild(searchComponent);
-  }
-
-  function moveSearchBack() {
-    const searchComponent = document.getElementById('search-for-dialog');
-    const searchPortal = document.getElementById('search-component-portal');
-
-    if (!searchComponent || !searchPortal) return;
-
-    // Move search component back to portal if it's not already there
-    if (!searchPortal.contains(searchComponent)) {
-      searchPortal.appendChild(searchComponent);
+        // Move search component to dialog
+        dialogContainer.appendChild(searchComponent);
     }
-  }
 
-  function handleDialogOpen() {
-    // Small delay to ensure dialog container is rendered
-    requestAnimationFrame(() => {
-      moveSearchToDialog();
-    });
-  }
+    function moveSearchBack() {
+        const searchComponent = document.getElementById("search-for-dialog");
+        const searchPortal = document.getElementById("search-component-portal");
 
-  function handleDialogClose() {
-    // Move search back immediately before DOM is removed
-    moveSearchBack();
-  }
+        if (!searchComponent || !searchPortal) return;
 
-  let initialized = false;
+        // Move search component back to portal if it's not already there
+        if (!searchPortal.contains(searchComponent)) {
+            searchPortal.appendChild(searchComponent);
+        }
+    }
 
-  function initSearchPortal() {
-    if (initialized) return;
-    initialized = true;
+    function handleDialogOpen() {
+        // Small delay to ensure dialog container is rendered
+        requestAnimationFrame(() => {
+            moveSearchToDialog();
+        });
+    }
 
-    window.addEventListener('search-dialog-open', handleDialogOpen);
-    window.addEventListener('search-dialog-close', handleDialogClose);
-  }
+    function handleDialogClose() {
+        // Move search back immediately before DOM is removed
+        moveSearchBack();
+    }
 
-  function cleanupSearchPortal() {
-    if (!initialized) return;
+    let initialized = false;
 
-    window.removeEventListener('search-dialog-open', handleDialogOpen);
-    window.removeEventListener('search-dialog-close', handleDialogClose);
-    initialized = false;
-  }
+    function initSearchPortal() {
+        if (initialized) return;
+        initialized = true;
 
-  // Initialize immediately if DOM is ready
-  if (document.readyState !== 'loading') {
-    initSearchPortal();
-  }
+        window.addEventListener("search-dialog-open", handleDialogOpen);
+        window.addEventListener("search-dialog-close", handleDialogClose);
+    }
 
-  document.addEventListener('astro:page-load', initSearchPortal);
-  document.addEventListener('astro:before-swap', cleanupSearchPortal);
+    function cleanupSearchPortal() {
+        if (!initialized) return;
+
+        window.removeEventListener("search-dialog-open", handleDialogOpen);
+        window.removeEventListener("search-dialog-close", handleDialogClose);
+        initialized = false;
+    }
+
+    // Initialize immediately if DOM is ready
+    if (document.readyState !== "loading") {
+        initSearchPortal();
+    }
+
+    document.addEventListener("astro:page-load", initSearchPortal);
+    document.addEventListener("astro:before-swap", cleanupSearchPortal);
 </script>
 
 <style>
-  /* Hide the portal container */
-  #search-component-portal {
-    display: none;
-    position: absolute;
-    pointer-events: none;
-    visibility: hidden;
-  }
+    /* Hide the portal container */
+    #search-component-portal {
+        display: none;
+        position: absolute;
+        pointer-events: none;
+        visibility: hidden;
+    }
 </style>
 <style is:global>
-  /* Ensure search is visible when in dialog */
-  #search-dialog-container #search-for-dialog {
-    display: block !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-  }
+    /* Ensure search is visible when in dialog */
+    #search-dialog-container #search-for-dialog {
+        display: block !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+    }
 </style>

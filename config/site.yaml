@@ -11,41 +11,43 @@
 # Site Basic Information
 # =============================================================================
 site:
-  title: 余弦の博客 # 网站名称
-  alternate: cosine # 网站英文名称 用于页脚、Logo、@ handle 等
-  subtitle: WA 的一声就哭了 # 网站副标题
-  name: cos # 作者名称 - 请修改为你的名字
-  description: 一个基于 Astro 的现代化博客主题 # 网站描述
-  avatar: /img/avatar.webp # 网站头像
-  showLogo: true # 是否显示 Logo
-  author: Author # 作者名称 - 请修改为你的名字
-  url: https://koharu.cosine.ren # 站点 URL 用于 RSS 和 SEO
-  startYear: 2024 # 建站年份
+  title: Your Blog # Website title
+  alternate: made by cosine # Short name
+  subtitle: Your personal space :3 #
+  name: cos # my name
+  description: Your personal astro blog etc, sharing your thoughts and experiences. # Description
+  avatar: /img/avatar.webp #
+  showLogo: true #  Logo
+  author: Author #
+  url: https://koharu.cosine.ren
+  startYear: 2026 # 建站年份
   keywords: # SEO 关键词
-    - 博客
-    - Astro
-    - 技术
-    - 前端
+    - blog
+    - astro
+    - technology
+    - writing
+    - personal
     # 请根据你的网站内容添加关键词
 
 # =============================================================================
 # Category Map
 # Maps Chinese category names to URL-friendly English slugs
 # Example: '随笔' category URL becomes /categories/life
+# tbh kinda not needed but I kept it
 # =============================================================================
 categoryMap:
   # Primary categories
-  随笔: life
-  笔记: note
-  工具: tools
-  周刊: weekly
+  Life: life
+  Note: note
+  Tools: tools
+  Weekly: weekly
   # Secondary categories (for nested paths)
-  前端: front-end
+  Front-end: front-end
   # Add more as needed:
-  # 书摘: reading
+  Reading: reading
   # 后端: back-end
   # 算法: algorithm
-  # 项目: project
+  Project: project
 
 # =============================================================================
 # Featured Categories (Homepage)
@@ -56,24 +58,25 @@ categoryMap:
 #   label: 卡片上显示的分类名称
 #   image: 封面图片路径（相对于 public 目录）
 #   description: 分类描述文字，显示在卡片上
+# Example Categories
 # -----------------------------------------------------------------------------
 featuredCategories:
-  - link: life # 对应 categoryMap 中 随笔: life
-    label: 随笔
+  - link: life #
+    label: Life
     image: /img/cover/2.webp
-    description: 生活记录、随想随笔
-  - link: note # 对应 categoryMap 中 笔记: note
-    label: 笔记
+    description: Daily logs and random thoughts
+  - link: note #
+    label: Note
     image: /img/cover/4.webp
-    description: 技术笔记、学习笔记
+    description: Technical notes and learning notes
   - link: note/front-end # 嵌套分类：笔记/前端
-    label: 前端
+    label: Frontend
     image: /img/cover/1.webp
-    description: 前端技术相关
+    description: Front-end technology related
   - link: tools # 对应 categoryMap 中 工具: tools
-    label: 工具
+    label: Tools
     image: /img/cover/11.webp
-    description: 工具使用、效率提升
+    description: Software tools and efficiency improvement
 
 # =============================================================================
 # Featured Series
@@ -94,13 +97,13 @@ featuredCategories:
 # -----------------------------------------------------------------------------
 featuredSeries:
   - slug: weekly # URL 路径: /weekly
-    categoryName: 周刊 # 必须与 categoryMap 中的分类名匹配
-    label: 我的周刊 # 简短名称
-    fullName: 我的技术周刊 # 完整名称
+    categoryName: Weekly # 必须与 categoryMap 中的分类名匹配
+    label: Weekly # 简短名称
+    fullName: My Weekly # 完整名称
     description: | # 支持多行 Markdown
-      这是周刊/系列文章功能的示例配置。
-      你可以用它来发布定期更新的系列内容，如技术周刊、读书笔记系列等。
-      设置 enabled: false 可以关闭此功能。
+      This is an example configuration for the weekly series feature.
+      You can use it to publish regularly updated series content, such as technical weekly, reading notes series, etc.
+      Set enabled: false to disable this feature.
     cover: /img/weekly_header.webp # 系列页面头图
     enabled: true # 启用此系列
     icon: ri:newspaper-line # 导航图标
@@ -135,15 +138,15 @@ social:
   github:
     url: https://github.com/your-username # 替换为你的 GitHub 链接
     icon: ri:github-fill # Remix Icon 的 GitHub 图标
-    color: '#191717' # (可选) 图标颜色
+    color: "#191717" # (可选) 图标颜色
   email:
     url: mailto:your@email.com # 替换为你的邮箱，需加 mailto: 前缀
     icon: ri:mail-line
-    color: '#55acd5'
+    color: "#55acd5"
   rss:
     url: /rss.xml # 站内 RSS 订阅地址
     icon: ri:rss-line
-    color: '#ff6600'
+    color: "#ff6600"
   # -------------------------------------------------------------------------
   # 以下是更多可选的社交平台配置示例，取消注释并修改即可启用：
   # -------------------------------------------------------------------------
@@ -184,42 +187,42 @@ social:
 # -----------------------------------------------------------------------------
 friends:
   intro:
-    title: 友情链接 # 页面标题
-    subtitle: 欢迎交换友链！ # 页面副标题
-    applyTitle: 申请友链 # 申请区块标题
-    applyDesc: 请在本页留言，格式如下 # 申请说明
+    title: Friends # 页面标题
+    subtitle: Lets connect！ # 页面副标题
+    applyTitle: Apply for link # 申请区块标题
+    applyDesc: To exchange links, please leave a comment with this format # 申请说明
     exampleYaml: | # 申请格式示例，会显示在页面上
-      - site: 你的博客名称 # 站点名称
-        url: https://your-blog.com/ # 站点网址
-        owner: 你的昵称 # 昵称
-        desc: 站点简介 # 站点简介
-        image: https://your-blog.com/avatar.jpg # 头像链接
-        color: "#ffc0cb" # 主题色（可选）
+      - site: Your Blog Name
+        url: https://your-blog.com
+        owner: Your Name
+        desc: A brief description
+        image: https://your-blog.com/avatar.jpg
+        color: "#ffc0cb"
   data: # 友链列表
-    - site: 余弦の博客
+    - site: Astro kahoru
       url: https://blog.cosine.ren
       owner: cos
       desc: FE / ACG / 手工 / 深色模式强迫症 / INFP / 兴趣广泛养两只猫的老宅女 / remote
       image: https://blog.cosine.ren/img/avatar.webp
-      color: '#ed788b'
+      color: "#ed788b"
     - site: 示例博客 A
       url: https://example-a.com
       owner: Alice
       desc: 一个热爱技术的开发者
       image: https://api.dicebear.com/7.x/avataaars/svg?seed=Alice
-      color: '#BEDCFF'
+      color: "#BEDCFF"
     - site: 示例博客 B
       url: https://example-b.com
       owner: Bob
       desc: 分享生活与技术的小站
       image: https://api.dicebear.com/7.x/avataaars/svg?seed=Bob
-      color: '#FBC1CC'
+      color: "#FBC1CC"
     - site: 示例博客 C
       url: https://example-c.com
       owner: Carol
       desc: 记录学习与成长的地方
       image: https://api.dicebear.com/7.x/avataaars/svg?seed=Carol
-      color: '#ABDCFF'
+      color: "#ABDCFF"
 
 # =============================================================================
 # Announcements
@@ -315,30 +318,30 @@ content:
 #   - Remix Icon: https://icon-sets.iconify.design/ri/
 # -----------------------------------------------------------------------------
 navigation:
-  - name: 首页 # 菜单显示名称
-    path: / # 链接路径
+  - name: Home
+    path: /
     icon: ri:home-heart-fill # 图标
   # - name: 书摘
   #   path: /reading
-  - name: 周刊
+  - name: Weekly
     path: /weekly
     icon: ri:newspaper-line
-  - name: 文章 # 有子菜单时，path 可省略
+  - name: Posts # 有子菜单时，path 可省略
     icon: ri:quill-pen-ai-fill
     children: # 子菜单列表
-      - name: 分类
+      - name: Categories
         path: /categories
         icon: ri:grid-fill
-      - name: 标签
+      - name: Tags
         path: /tags
         icon: fa6-solid:tags
-      - name: 归档
+      - name: Archives
         path: /archives
         icon: ri:archive-2-fill
-  - name: 友链
+  - name: Friends
     path: /friends
     icon: ri:links-line
-  - name: 关于
+  - name: About
     path: /about
     icon: fa6-regular:circle-user
 
@@ -361,7 +364,6 @@ navigation:
 #   maxIterations: 最大迭代次数，影响雪花数量
 #   mobileMaxLayers: 移动端最大层数
 #   mobileMaxIterations: 移动端最大迭代次数
-
 
 # =============================================================================
 # Comment System
@@ -421,7 +423,7 @@ navigation:
 #     turnstileKey: Cloudflare Turnstile Key (可选)
 #     locale: 自定义语言显示 (可选)
 comment:
-  provider: none  # 'remark42' | 'giscus' | 'waline' | 'none'
+  provider: none # 'remark42' | 'giscus' | 'waline' | 'none'
   # remark42:
   #   host: https://comment.example.com/
   #   siteId: your-site-id
@@ -483,7 +485,7 @@ comment:
 # -----------------------------------------------------------------------------
 analytics:
   umami:
-    enabled: true
+    enabled: false
     id: your-umami-id
     endpoint: https://stats.example.com
 

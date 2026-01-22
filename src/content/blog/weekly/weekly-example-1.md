@@ -1,73 +1,36 @@
 ---
-title: 示例周刊 Vol.1
+title: Sample Weekly Vol.1
 link: weekly-example-1
 catalog: true
 date: 2024-01-04 00:00:00
-description: 这是一期示例周刊，展示周刊功能的使用方式。周刊适合发布定期更新的系列内容。
+description: This is a sample weekly issue demonstrating how to use the weekly feature. It is suitable for publishing regularly updated series content.
 tags:
-  - 周刊
+  - Weekly
 categories:
-  - 周刊
+  - Weekly
 ---
 
-这是一期示例周刊，展示周刊/系列文章功能的使用方式。
+This is a sample weekly issue demonstrating how to use the Weekly/Series article feature.
 
-## 关于周刊功能
+## About the Weekly Feature
 
-周刊是 astro-koharu 的特色功能之一，适合发布定期更新的系列内容，如：
+The Weekly system is a signature feature of `astro-koharu`, suitable for publishing regularly updated series content, such as:
 
-- 技术周刊
-- 读书笔记系列
-- 学习记录
-- 项目进度更新
+- Tech Newsletters
+- Reading Note Series
+- Study Logs
+- Project Progress Updates
 
-## 周刊配置
+## Configuration
 
-在 `config/site.yaml` 中配置：
+Configure this in `config/site.yaml`:
 
 ```yaml
 featuredSeries:
-  categoryName: 周刊       # 分类名称
-  label: 我的周刊          # 显示标签
-  fullName: 我的技术周刊
-  description: 周刊描述...
+  categoryName: Weekly     # Category Name (Must match the category in frontmatter)
+  label: My Weekly         # Display Label
+  fullName: My Tech Weekly
+  description: Weekly description...
   cover: /img/weekly_header.webp
-  enabled: true            # 设为 false 可关闭
+  enabled: true            # Set to false to disable
 ```
-
-## 周刊特点
-
-1. **专属页面** - 周刊有独立的 `/weekly` 页面
-2. **首页展示** - 最新一期会在首页置顶展示
-3. **独立列表** - 周刊不会出现在普通文章列表中
-4. **系列导航** - 周刊之间有上下篇导航
-
-## 本期内容示例
-
-### 推荐阅读
-
-- [Astro 5.0 新特性介绍](https://astro.build)
-- [Tailwind CSS 4.0 发布](https://tailwindcss.com)
-
-### 工具推荐
-
-| 工具   | 用途     | 链接       |
-| ------ | -------- | ---------- |
-| Biome  | 代码检查 | biome.dev  |
-| Motion | 动画库   | motion.dev |
-
-### 本周学习
-
-这周学习了以下内容：
-
-- [x] Astro 内容集合
-- [x] Tailwind 主题配置
-- [ ] Motion 动画进阶
-
-## 下期预告
-
-下期将介绍更多进阶功能，敬请期待！
-
----
-
-感谢阅读本期周刊！

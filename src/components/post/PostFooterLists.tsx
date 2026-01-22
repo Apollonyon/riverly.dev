@@ -32,13 +32,13 @@ export default function PostFooterLists({ allPosts, relatedPosts, leftCount, rig
     };
   }, [allPosts, relatedPosts, leftCount, rightCount]);
 
-  const rightTitle = hasRelatedPosts ? '相关文章' : '';
+  const rightTitle = hasRelatedPosts ? 'Related Posts' : '';
 
   return (
     <>
       {/* Left side: Random posts */}
       <div className="flex flex-col gap-4">
-        <h2 className="font-semibold text-2xl text-foreground/80">随机文章</h2>
+        <h2 className="font-semibold text-2xl text-foreground/80">Random Articles</h2>
         <div className="flex flex-col gap-2">
           {leftPosts.map((post, index) => (
             <a
@@ -60,7 +60,11 @@ export default function PostFooterLists({ allPosts, relatedPosts, leftCount, rig
       {rightPosts.length > 0 && (
         <div className="flex flex-col gap-4">
           <h2 className="font-semibold text-2xl text-foreground/80">{rightTitle}</h2>
-          <div className={cn('flex flex-col gap-2', { '-mt-4 pt-12 md:-mt-5 md:pt-0': !hasRelatedPosts })}>
+          <div
+            className={cn('flex flex-col gap-2', {
+              '-mt-4 pt-12 md:-mt-5 md:pt-0': !hasRelatedPosts,
+            })}
+          >
             {rightPosts.map((post, index) => (
               <a
                 key={post.slug}
