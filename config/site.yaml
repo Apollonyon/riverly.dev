@@ -448,9 +448,9 @@ comment:
   # -----------------------------------------------------------------------------
 analytics:
   umami:
-    enabled: false
-    id: your-umami-id
-    endpoint: https://stats.example.com
+    enabled: true
+    id: 482eacd0-5c42-49d7-8476-7659fc0e75c4
+    endpoint: https://stats.riverly.dev
 
 # =============================================================================
 # Christmas/Seasonal Features
