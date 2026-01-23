@@ -21,7 +21,8 @@ site:
   author: River # Author name
   url: https://riverly.dev # Site URL
   startYear: 2026 # Site founding year
-  keywords: # SEO keywords
+  keywords:
+    # SEO keywords
     - blog
     - astro
     - technology
@@ -29,12 +30,12 @@ site:
     - personal
     # Add keywords based on your site content
 
-# =============================================================================
-# Category Map
-# Maps Chinese category names to URL-friendly English slugs
-# Example: 'Life' category URL becomes /categories/life
-# tbh kinda not needed but I kept it
-# =============================================================================
+    # =============================================================================
+    # Category Map
+    # Maps Chinese category names to URL-friendly English slugs
+    # Example: 'Life' category URL becomes /categories/life
+    # tbh kinda not needed but I kept it
+    # =============================================================================
 categoryMap:
   # Primary categories
   Life: life
@@ -65,18 +66,18 @@ featuredCategories:
     label: Life
     image: /img/cover/2.webp
     description: Daily logs and random thoughts
-  - link: note # Category link
-    label: Note
+  - link: dev # Category link
+    label: Development
     image: /img/cover/4.webp
-    description: Technical notes and learning notes
-  - link: note/front-end # Nested category: note/front-end
-    label: Frontend
+    description: Development related stuff
+  - link: projects # Nested category: note/front-end
+    label: Projects
     image: /img/cover/1.webp
-    description: Front-end technology related
+    description: My projects I built
   - link: tools # Corresponds to tools: tools in categoryMap
-    label: Tools
+    label: Resources
     image: /img/cover/11.webp
-    description: Software tools and efficiency improvement
+    description: Resources I found interesting
 
 # =============================================================================
 # Featured Series
@@ -110,28 +111,28 @@ featuredSeries:
       rss: /rss.xml # (optional) RSS feed link
       # chrome: https://chromewebstore.google.com/detail/your-extension-id # (optional) Browser extension
       # docs: https://your-docs-url # (optional) Documentation link
-  # Example: Add a second series (uncomment to enable)
-  # - slug: reading # URL path: /reading
-  #   categoryName: Reading
-  #   label: Reading Notes
-  #   fullName: My Reading Notes
-  #   description: Reading records and reflections
-  #   cover: /img/weekly_header.webp # Remember to add, this is just an example
-  #   enabled: true
-  #   icon: ri:book-read-line
+      # Example: Add a second series (uncomment to enable)
+      # - slug: reading # URL path: /reading
+      #   categoryName: Reading
+      #   label: Reading Notes
+      #   fullName: My Reading Notes
+      #   description: Reading records and reflections
+      #   cover: /img/weekly_header.webp # Remember to add, this is just an example
+      #   enabled: true
+      #   icon: ri:book-read-line
 
-# =============================================================================
-# Social Links
-# Social links - Displayed in footer and personal information area
-# =============================================================================
-# Field descriptions:
-#   url: Link address (email needs mailto: prefix)
-#   icon: Iconify icon identifier, format "collection:icon-name"
-#         Icon lookup: https://icon-sets.iconify.design/ri/
-#   color: (optional) Icon color, hexadecimal format like '#191717'
-# -----------------------------------------------------------------------------
-# Adding new platforms: Copy existing config block, modify key name and field values
-# -----------------------------------------------------------------------------
+      # =============================================================================
+      # Social Links
+      # Social links - Displayed in footer and personal information area
+      # =============================================================================
+      # Field descriptions:
+      #   url: Link address (email needs mailto: prefix)
+      #   icon: Iconify icon identifier, format "collection:icon-name"
+      #         Icon lookup: https://icon-sets.iconify.design/ri/
+      #   color: (optional) Icon color, hexadecimal format like '#191717'
+      # -----------------------------------------------------------------------------
+      # Adding new platforms: Copy existing config block, modify key name and field values
+      # -----------------------------------------------------------------------------
 social:
   github:
     url: https://github.com/Apollonyon # Replace with your GitHub link
@@ -165,24 +166,24 @@ social:
   #   icon: ri:netease-cloud-music-line
   #   color: '#e60026'
 
-# =============================================================================
-# Friends Links
-# Friends links page configuration - Displays friend links list and application instructions
-# =============================================================================
-# intro: Page introduction text configuration
-#   title: Page title
-#   subtitle: Page subtitle
-#   applyTitle: Application section title
-#   applyDesc: Application instructions text
-#   exampleYaml: Application format example (YAML format)
-# data: Friends links list array
-#   - site: Site name
-#   - url: Site address
-#   - owner: Site owner nickname
-#   - desc: Site description/introduction
-#   - image: Avatar image URL
-#   - color: (optional) Card background color, hexadecimal format
-# -----------------------------------------------------------------------------
+  # =============================================================================
+  # Friends Links
+  # Friends links page configuration - Displays friend links list and application instructions
+  # =============================================================================
+  # intro: Page introduction text configuration
+  #   title: Page title
+  #   subtitle: Page subtitle
+  #   applyTitle: Application section title
+  #   applyDesc: Application instructions text
+  #   exampleYaml: Application format example (YAML format)
+  # data: Friends links list array
+  #   - site: Site name
+  #   - url: Site address
+  #   - owner: Site owner nickname
+  #   - desc: Site description/introduction
+  #   - image: Avatar image URL
+  #   - color: (optional) Card background color, hexadecimal format
+  # -----------------------------------------------------------------------------
 friends:
   intro:
     title: Friends # Page title
@@ -196,7 +197,8 @@ friends:
         desc: A brief description
         image: https://your-blog.com/avatar.jpg
         color: "#ffc0cb"
-  data: # Friends links list
+  data:
+    # Friends links list
     - site: Astro Koharu
       url: https://blog.cosine.ren
       owner: cos
@@ -308,7 +310,8 @@ navigation:
     icon: ri:newspaper-line
   - name: Posts # When has submenu, path can be omitted
     icon: ri:quill-pen-ai-fill
-    children: # Submenu list
+    children:
+      # Submenu list
       - name: Categories
         path: /categories
         icon: ri:grid-fill
@@ -436,13 +439,13 @@ comment:
   #   # locale:                        # Custom language display (optional)
   #   #   placeholder: 'Please leave a comment...'  # Custom input box placeholder text
 
-# =============================================================================
-# Analytics (Umami)
-# =============================================================================
-# id: Umami website ID
-# endpoint: Umami server address
-# enabled: Whether to enable analytics
-# -----------------------------------------------------------------------------
+  # =============================================================================
+  # Analytics (Umami)
+  # =============================================================================
+  # id: Umami website ID
+  # endpoint: Umami server address
+  # enabled: Whether to enable analytics
+  # -----------------------------------------------------------------------------
 analytics:
   umami:
     enabled: false

@@ -11,9 +11,9 @@ const { categories, countMap } = await getCategoryList();
 const links = getCategoryLinks(categories, '');
 ---
 
-<Layout title={`全部分类 | ${seoConfig.title}`}>
+<Layout title={`All Categories | ${seoConfig.title}`}>
     <TwoColumnLayout>
-        <Cover slot="cover" title="全部分类" />
+        <Cover slot="cover" title="All Categories" />
         <HomeSider slot="sider" />
         <CategoryList
             categories={categories}

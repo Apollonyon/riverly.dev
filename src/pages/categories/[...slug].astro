@@ -30,7 +30,7 @@ const displayCategories = category ? [category] : allCategories;
 <Layout title={`Category - ${category?.name} | ${seoConfig.title}`}>
     <TwoColumnLayout>
         {/* Change: "Articles in [Category Name]" */}
-        <Cover slot="cover" title={`Articles in "${category?.name}"`} />
+        <Cover slot="cover" title={`Posts in "${category?.name}"`} />
         <HomeSider slot="sider" />
         <CategoryPostList
             rootCategory={category}
