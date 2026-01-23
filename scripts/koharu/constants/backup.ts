@@ -1,43 +1,78 @@
-/** 备份类型 */
+/** Backup Type */
 export type BackupType = 'full' | 'basic';
 
-/** Manifest 应用名称 */
+/** Manifest App Name */
 export const MANIFEST_NAME = 'astro-koharu-backup';
 
-/** Manifest 文件名 */
+/** Manifest Filename */
 export const MANIFEST_FILENAME = 'manifest.json';
 
-/** 备份文件扩展名 */
+/** Backup File Extension */
 export const BACKUP_FILE_EXTENSION = '.tar.gz';
 
-/** 临时备份目录前缀 */
+/** Temporary Backup Directory Prefix */
 export const TEMP_DIR_PREFIX = '.tmp-backup-';
 
-/** 备份项配置 */
+/** Backup Item Configuration */
 export interface BackupItem {
-  /** 源路径（相对于项目根目录） */
+  /** Source path (relative to project root) */
   src: string;
-  /** 备份内目标路径 */
+  /** Destination path inside backup */
   dest: string;
-  /** 显示标签 */
+  /** Display Label */
   label: string;
-  /** 是否为必需项（basic 模式包含） */
+  /** Is required (included in basic mode) */
   required: boolean;
 }
 
-/** 备份项目列表 */
+/** Backup Item List */
 export const BACKUP_ITEMS: BackupItem[] = [
-  { src: 'src/content/blog', dest: 'content/blog', label: '博客文章', required: true },
-  { src: 'config/site.yaml', dest: 'config/site.yaml', label: '网站配置', required: true },
-  { src: 'src/pages/about.md', dest: 'pages/about.md', label: '关于页面', required: true },
-  { src: 'public/img', dest: 'img', label: '用户图片', required: true },
-  { src: '.env', dest: 'env', label: '环境变量', required: true },
-  // 完整备份额外项目
-  { src: 'public/favicon.ico', dest: 'favicon.ico', label: '网站图标', required: false },
-  { src: 'src/assets/lqips.json', dest: 'assets/lqips.json', label: 'LQIP 数据', required: false },
-  { src: 'src/assets/similarities.json', dest: 'assets/similarities.json', label: '相似度数据', required: false },
-  { src: 'src/assets/summaries.json', dest: 'assets/summaries.json', label: 'AI 摘要数据', required: false },
+  {
+    src: 'src/content/blog',
+    dest: 'content/blog',
+    label: 'Blog Posts',
+    required: true,
+  },
+  {
+    src: 'config/site.yaml',
+    dest: 'config/site.yaml',
+    label: 'Site Config',
+    required: true,
+  },
+  {
+    src: 'src/pages/about.md',
+    dest: 'pages/about.md',
+    label: 'About Page',
+    required: true,
+  },
+  { src: 'public/img', dest: 'img', label: 'User Images', required: true },
+  { src: '.env', dest: 'env', label: 'Environment Variables', required: true },
+  // Extra items for full backup
+  {
+    src: 'public/favicon.ico',
+    dest: 'favicon.ico',
+    label: 'Favicon',
+    required: false,
+  },
+  {
+    src: 'src/assets/lqips.json',
+    dest: 'assets/lqips.json',
+    label: 'LQIP Data',
+    required: false,
+  },
+  {
+    src: 'src/assets/similarities.json',
+    dest: 'assets/similarities.json',
+    label: 'Similarity Data',
+    required: false,
+  },
+  {
+    src: 'src/assets/summaries.json',
+    dest: 'assets/summaries.json',
+    label: 'AI Summary Data',
+    required: false,
+  },
 ];
 
-/** 还原文件映射（自动从 BACKUP_ITEMS 生成：备份路径 -> 项目路径） */
+/** Restore file map (automatically generated from BACKUP_ITEMS: backup path -> project path) */
 export const RESTORE_MAP: Record<string, string> = Object.fromEntries(BACKUP_ITEMS.map((item) => [item.dest, item.src]));
