@@ -3,7 +3,7 @@
 ### TODO English translation
 - [x] Add UI Translation
 - [ ] Translate all documentation
-- [ ] Translate Koharu tool
+- [x] Translate Koharu tool
 - [x] Translate README.md
 ![](https://r2.cosine.ren/i/2026/01/94383107ba4586f773938ed4dae34ff1.webp)
 
