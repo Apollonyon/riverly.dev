@@ -13,26 +13,26 @@
 site:
   title: Your Blog # Website title
   alternate: made by cosine # Short name
-  subtitle: Your personal space :3 #
-  name: cos # my name
+  subtitle: Your personal space :3 # Subtitle
+  name: cos # My name
   description: Your personal astro blog etc, sharing your thoughts and experiences. # Description
-  avatar: /img/avatar.webp #
-  showLogo: true #  Logo
-  author: Author #
-  url: https://koharu.cosine.ren
-  startYear: 2026 # 建站年份
-  keywords: # SEO 关键词
+  avatar: /img/avatar.webp # Avatar path
+  showLogo: true # Show logo
+  author: Author # Author name
+  url: https://koharu.cosine.ren # Site URL
+  startYear: 2026 # Site founding year
+  keywords: # SEO keywords
     - blog
     - astro
     - technology
     - writing
     - personal
-    # 请根据你的网站内容添加关键词
+    # Add keywords based on your site content
 
 # =============================================================================
 # Category Map
 # Maps Chinese category names to URL-friendly English slugs
-# Example: '随笔' category URL becomes /categories/life
+# Example: 'Life' category URL becomes /categories/life
 # tbh kinda not needed but I kept it
 # =============================================================================
 categoryMap:
@@ -45,110 +45,110 @@ categoryMap:
   Front-end: front-end
   # Add more as needed:
   Reading: reading
-  # 后端: back-end
-  # 算法: algorithm
+  # Backend: back-end
+  # Algorithm: algorithm
   Project: project
 
 # =============================================================================
 # Featured Categories (Homepage)
-# 首页精选分类 - 在首页以卡片形式展示的分类入口
+# Homepage featured categories - Category entries displayed as cards on homepage
 # =============================================================================
-# 字段说明：
-#   link: 分类链接路径，对应 categoryMap 中的英文 slug
-#   label: 卡片上显示的分类名称
-#   image: 封面图片路径（相对于 public 目录）
-#   description: 分类描述文字，显示在卡片上
+# Field descriptions:
+#   link: Category link path, corresponds to English slug in categoryMap
+#   label: Category name displayed on card
+#   image: Cover image path (relative to public directory)
+#   description: Category description text displayed on card
 # Example Categories
 # -----------------------------------------------------------------------------
 featuredCategories:
-  - link: life #
+  - link: life # Category link
     label: Life
     image: /img/cover/2.webp
     description: Daily logs and random thoughts
-  - link: note #
+  - link: note # Category link
     label: Note
     image: /img/cover/4.webp
     description: Technical notes and learning notes
-  - link: note/front-end # 嵌套分类：笔记/前端
+  - link: note/front-end # Nested category: note/front-end
     label: Frontend
     image: /img/cover/1.webp
     description: Front-end technology related
-  - link: tools # 对应 categoryMap 中 工具: tools
+  - link: tools # Corresponds to tools: tools in categoryMap
     label: Tools
     image: /img/cover/11.webp
     description: Software tools and efficiency improvement
 
 # =============================================================================
 # Featured Series
-# 精选系列功能 - 用于展示定期更新的系列内容（支持多个系列）
+# Featured series feature - For displaying regularly updated series content (supports multiple series)
 # =============================================================================
-# 字段说明：
-#   slug: URL 路径（必填），如 'weekly' 对应 /weekly 路径
-#         注意：不能与保留路由冲突，包括：about, categories, tags, friends, posts, archives, api, _astro, rss.xml, sitemap.xml, robots.txt, favicon.ico 等
-#   categoryName: 对应的分类名称（必填，需在 categoryMap 中存在）
-#   label: 侧边栏/导航中显示的简短名称（可选）
-#   fullName: 系列页面标题显示的完整名称（可选）
-#   description: 系列介绍文字，支持多行 Markdown（可选）
-#   cover: 系列页面头图路径，相对于 public 目录（可选）
-#   enabled: 是否启用此系列，设为 false 可关闭（可选，默认 true）
-#   icon: 导航图标，Iconify 格式如 'ri:newspaper-line'（可选）
-#   highlightOnHome: 是否在首页高亮显示最新文章（可选，默认 true，显式设为 false 可禁用）
-#   links: 相关链接配置（可选）
+# Field descriptions:
+#   slug: URL path (required), e.g., 'weekly' corresponds to /weekly path
+#         Note: Cannot conflict with reserved routes, including: about, categories, tags, friends, posts, archives, api, _astro, rss.xml, sitemap.xml, robots.txt, favicon.ico, etc.
+#   categoryName: Corresponding category name (required, must exist in categoryMap)
+#   label: Short name displayed in sidebar/navigation (optional)
+#   fullName: Full name displayed on series page title (optional)
+#   description: Series introduction text, supports multi-line Markdown (optional)
+#   cover: Series page header image path, relative to public directory (optional)
+#   enabled: Whether to enable this series, set to false to disable (optional, default true)
+#   icon: Navigation icon, Iconify format like 'ri:newspaper-line' (optional)
+#   highlightOnHome: Whether to highlight latest article on homepage (optional, default true, explicitly set to false to disable)
+#   links: Related links configuration (optional)
 # -----------------------------------------------------------------------------
 featuredSeries:
-  - slug: weekly # URL 路径: /weekly
-    categoryName: Weekly # 必须与 categoryMap 中的分类名匹配
-    label: Weekly # 简短名称
-    fullName: My Weekly # 完整名称
-    description: | # 支持多行 Markdown
+  - slug: weekly # URL path: /weekly
+    categoryName: Weekly # Must match category name in categoryMap
+    label: Weekly # Short name
+    fullName: My Weekly # Full name
+    description: | # Supports multi-line Markdown
       This is an example configuration for the weekly series feature.
       You can use it to publish regularly updated series content, such as technical weekly, reading notes series, etc.
       Set enabled: false to disable this feature.
-    cover: /img/weekly_header.webp # 系列页面头图
-    enabled: true # 启用此系列
-    icon: ri:newspaper-line # 导航图标
-    links: # 相关链接（可选）
-      github: https://github.com/your-username/your-repo # (可选) GitHub 仓库
-      rss: /rss.xml # (可选) RSS 订阅链接
-      # chrome: https://chromewebstore.google.com/detail/your-extension-id # (可选) 浏览器插件
-      # docs: https://your-docs-url # (可选) 文档链接
-  # 示例：添加第二个系列（取消注释启用）
-  # - slug: reading # URL 路径: /reading
-  #   categoryName: 书摘
-  #   label: 读书笔记
-  #   fullName: 我的读书笔记
-  #   description: 阅读记录与读后感
-  #   cover: /img/weekly_header.webp # 记得添加，我这里就是个示例
+    cover: /img/weekly_header.webp # Series page header image
+    enabled: true # Enable this series
+    icon: ri:newspaper-line # Navigation icon
+    links: # Related links (optional)
+      github: https://github.com/your-username/your-repo # (optional) GitHub repository
+      rss: /rss.xml # (optional) RSS feed link
+      # chrome: https://chromewebstore.google.com/detail/your-extension-id # (optional) Browser extension
+      # docs: https://your-docs-url # (optional) Documentation link
+  # Example: Add a second series (uncomment to enable)
+  # - slug: reading # URL path: /reading
+  #   categoryName: Reading
+  #   label: Reading Notes
+  #   fullName: My Reading Notes
+  #   description: Reading records and reflections
+  #   cover: /img/weekly_header.webp # Remember to add, this is just an example
   #   enabled: true
   #   icon: ri:book-read-line
 
 # =============================================================================
 # Social Links
-# 社交链接 - 显示在页脚和个人信息区域
+# Social links - Displayed in footer and personal information area
 # =============================================================================
-# 字段说明：
-#   url: 链接地址（邮箱需加 mailto: 前缀）
-#   icon: Iconify 图标标识，格式为 "集合:图标名"
-#         图标查询：https://icon-sets.iconify.design/ri/
-#   color: (可选) 图标颜色，十六进制格式如 '#191717'
+# Field descriptions:
+#   url: Link address (email needs mailto: prefix)
+#   icon: Iconify icon identifier, format "collection:icon-name"
+#         Icon lookup: https://icon-sets.iconify.design/ri/
+#   color: (optional) Icon color, hexadecimal format like '#191717'
 # -----------------------------------------------------------------------------
-# 添加新平台：复制现有配置块，修改键名和各字段值即可
+# Adding new platforms: Copy existing config block, modify key name and field values
 # -----------------------------------------------------------------------------
 social:
   github:
-    url: https://github.com/your-username # 替换为你的 GitHub 链接
-    icon: ri:github-fill # Remix Icon 的 GitHub 图标
-    color: "#191717" # (可选) 图标颜色
+    url: https://github.com/your-username # Replace with your GitHub link
+    icon: ri:github-fill # Remix Icon GitHub icon
+    color: "#191717" # (optional) Icon color
   email:
-    url: mailto:your@email.com # 替换为你的邮箱，需加 mailto: 前缀
+    url: mailto:your@email.com # Replace with your email, needs mailto: prefix
     icon: ri:mail-line
     color: "#55acd5"
   rss:
-    url: /rss.xml # 站内 RSS 订阅地址
+    url: /rss.xml # Site RSS feed address
     icon: ri:rss-line
     color: "#ff6600"
   # -------------------------------------------------------------------------
-  # 以下是更多可选的社交平台配置示例，取消注释并修改即可启用：
+  # Below are more optional social platform configuration examples, uncomment and modify to enable:
   # -------------------------------------------------------------------------
   # twitter:
   #   url: https://x.com/your-handle
@@ -169,105 +169,105 @@ social:
 
 # =============================================================================
 # Friends Links
-# 友情链接页面配置 - 展示友链列表和申请说明
+# Friends links page configuration - Displays friend links list and application instructions
 # =============================================================================
-# intro: 页面介绍文字配置
-#   title: 页面标题
-#   subtitle: 页面副标题
-#   applyTitle: 申请区块标题
-#   applyDesc: 申请说明文字
-#   exampleYaml: 申请格式示例（YAML 格式）
-# data: 友链列表数组
-#   - site: 站点名称
-#   - url: 站点地址
-#   - owner: 站长昵称
-#   - desc: 站点描述/简介
-#   - image: 头像图片 URL
-#   - color: (可选) 卡片背景色，十六进制格式
+# intro: Page introduction text configuration
+#   title: Page title
+#   subtitle: Page subtitle
+#   applyTitle: Application section title
+#   applyDesc: Application instructions text
+#   exampleYaml: Application format example (YAML format)
+# data: Friends links list array
+#   - site: Site name
+#   - url: Site address
+#   - owner: Site owner nickname
+#   - desc: Site description/introduction
+#   - image: Avatar image URL
+#   - color: (optional) Card background color, hexadecimal format
 # -----------------------------------------------------------------------------
 friends:
   intro:
-    title: Friends # 页面标题
-    subtitle: Lets connect！ # 页面副标题
-    applyTitle: Apply for link # 申请区块标题
-    applyDesc: To exchange links, please leave a comment with this format # 申请说明
-    exampleYaml: | # 申请格式示例，会显示在页面上
+    title: Friends # Page title
+    subtitle: Let's connect! # Page subtitle
+    applyTitle: Apply for link # Application section title
+    applyDesc: To exchange links, please leave a comment with this format # Application instructions
+    exampleYaml: | # Application format example, will be displayed on page
       - site: Your Blog Name
         url: https://your-blog.com
         owner: Your Name
         desc: A brief description
         image: https://your-blog.com/avatar.jpg
         color: "#ffc0cb"
-  data: # 友链列表
-    - site: Astro kahoru
+  data: # Friends links list
+    - site: Astro Koharu
       url: https://blog.cosine.ren
       owner: cos
-      desc: FE / ACG / 手工 / 深色模式强迫症 / INFP / 兴趣广泛养两只猫的老宅女 / remote
+      desc: FE / ACG / Crafts / Dark mode obsessed / INFP / Broad interests, owns two cats, remote worker
       image: https://blog.cosine.ren/img/avatar.webp
       color: "#ed788b"
-    - site: 示例博客 A
+    - site: Example Blog A
       url: https://example-a.com
       owner: Alice
-      desc: 一个热爱技术的开发者
+      desc: A tech-loving developer
       image: https://api.dicebear.com/7.x/avataaars/svg?seed=Alice
       color: "#BEDCFF"
-    - site: 示例博客 B
+    - site: Example Blog B
       url: https://example-b.com
       owner: Bob
-      desc: 分享生活与技术的小站
+      desc: A small site sharing life and technology
       image: https://api.dicebear.com/7.x/avataaars/svg?seed=Bob
       color: "#FBC1CC"
-    - site: 示例博客 C
+    - site: Example Blog C
       url: https://example-c.com
       owner: Carol
-      desc: 记录学习与成长的地方
+      desc: A place to record learning and growth
       image: https://api.dicebear.com/7.x/avataaars/svg?seed=Carol
       color: "#ABDCFF"
 
 # =============================================================================
 # Announcements
-# 公告系统 - 在页面顶部显示重要通知
+# Announcement system - Display important notices at the top of the page
 # =============================================================================
-# 字段说明：
-#   id: 唯一标识符，用于记录用户已读状态（localStorage）
-#   title: 公告标题
-#   content: 公告内容文字
-#   type: 类型，影响样式颜色 (info/success/warning/error)
-#   priority: 优先级数字，数值越大排序越靠前
-#   color: (可选) 自定义颜色，覆盖 type 默认色
-#   publishDate: 发布日期，格式 'YYYY-MM-DD'
-#   startDate: (可选) 开始显示时间，ISO 8601 格式
-#   endDate: (可选) 结束显示时间，过期后自动隐藏
-#   link: (可选) 相关链接
-#     url: 链接地址
-#     text: 链接文字
-#     external: 是否在新窗口打开 (true/false)
+# Field descriptions:
+#   id: Unique identifier, used to record user read status (localStorage)
+#   title: Announcement title
+#   content: Announcement content text
+#   type: Type, affects style color (info/success/warning/error)
+#   priority: Priority number, higher values appear first
+#   color: (optional) Custom color, overrides type default color
+#   publishDate: Publication date, format 'YYYY-MM-DD'
+#   startDate: (optional) Start display time, ISO 8601 format
+#   endDate: (optional) End display time, auto-hides after expiration
+#   link: (optional) Related link
+#     url: Link address
+#     text: Link text
+#     external: Whether to open in new window (true/false)
 # -----------------------------------------------------------------------------
-# 取消下方注释即可启用公告示例：
+# Uncomment below to enable announcement examples:
 # -----------------------------------------------------------------------------
 announcements:
-  # - id: welcome-2026 # 唯一标识符
-  #   title: 2026 年新年快乐! # 公告标题
-  #   content: 新年快乐! 感谢大家一直以来的支持~ # 公告内容
-  #   type: success # 类型: info/success/warning/error
-  #   priority: 10 # 优先级，数值越大越靠前
-  #   color: '#FF6B6B' # (可选) 自定义颜色
-  #   publishDate: '2026-01-01' # 发布日期
-  #   startDate: '2025-12-31T00:00:00+08:00' # (可选) 开始显示时间
-  #   endDate: '2026-01-15T23:59:59+08:00' # (可选) 结束显示时间
-  #   link: # (可选) 相关链接
+  # - id: welcome-2026 # Unique identifier
+  #   title: Happy New Year 2026! # Announcement title
+  #   content: Happy New Year! Thanks for all your support~ # Announcement content
+  #   type: success # Type: info/success/warning/error
+  #   priority: 10 # Priority, higher values appear first
+  #   color: '#FF6B6B' # (optional) Custom color
+  #   publishDate: '2026-01-01' # Publication date
+  #   startDate: '2025-12-31T00:00:00+08:00' # (optional) Start display time
+  #   endDate: '2026-01-15T23:59:59+08:00' # (optional) End display time
+  #   link: # (optional) Related link
   #     url: https://example.com
-  #     text: 了解更多
-  #     external: true # 新窗口打开
+  #     text: Learn more
+  #     external: true # Open in new window
   # - id: maintenance-notice
-  #   title: 系统维护通知
-  #   content: 计划于本周末进行系统维护，届时可能短暂无法访问。
+  #   title: System Maintenance Notice
+  #   content: System maintenance is scheduled for this weekend, brief downtime may occur.
   #   type: warning
   #   priority: 8
   #   publishDate: '2025-12-28'
   # - id: site-update
-  #   title: 站点更新公告
-  #   content: 公告系统已升级，现支持多条公告同时显示！
+  #   title: Site Update Announcement
+  #   content: Announcement system has been upgraded, now supports multiple announcements!
   #   type: info
   #   priority: 5
   #   color: '#6366F1'
@@ -275,60 +275,60 @@ announcements:
 
 # =============================================================================
 # Content Processing Options
-# 内容处理选项 - 控制文章渲染和交互行为
+# Content processing options - Controls article rendering and interactive behavior
 # =============================================================================
-# 字段说明：
-#   addBlankTarget: 外部链接在新窗口打开
-#   smoothScroll: 启用平滑滚动动画
-#   addHeadingLevel: 自动为标题添加层级锚点
-#   enhanceCodeBlock: 增强代码块样式（行号、语言标签等）
-#   enableCodeCopy: 显示代码块复制按钮
-#   enableCodeFullscreen: 显示代码块全屏按钮
-#   enableLinkEmbed: 启用链接卡片预览（解析 OG 信息）
-#   enableTweetEmbed: 启用推文嵌入展示
-#   enableOGPreview: 启用 Open Graph 预览卡片
-#   previewCacheTime: 预览信息缓存时间（秒）
-#   lazyLoadEmbeds: 延迟加载嵌入内容（提升性能）
+# Field descriptions:
+#   addBlankTarget: Open external links in new window
+#   smoothScroll: Enable smooth scroll animation
+#   addHeadingLevel: Auto-add level anchors to headings
+#   enhanceCodeBlock: Enhance code block styles (line numbers, language tags, etc.)
+#   enableCodeCopy: Show code block copy button
+#   enableCodeFullscreen: Show code block fullscreen button
+#   enableLinkEmbed: Enable link card preview (parse OG info)
+#   enableTweetEmbed: Enable tweet embed display
+#   enableOGPreview: Enable Open Graph preview cards
+#   previewCacheTime: Preview info cache time (seconds)
+#   lazyLoadEmbeds: Lazy load embedded content (improves performance)
 # -----------------------------------------------------------------------------
 content:
-  addBlankTarget: true # 外部链接新窗口打开
-  smoothScroll: true # 平滑滚动
-  addHeadingLevel: true # 标题锚点
-  enhanceCodeBlock: true # 增强代码块
-  enableCodeCopy: true # 代码复制按钮
-  enableCodeFullscreen: true # 代码全屏按钮
-  enableLinkEmbed: true # 链接卡片预览
-  enableTweetEmbed: true # 推文嵌入
-  enableOGPreview: true # OG 预览卡片
-  previewCacheTime: 3600 # 预览缓存时间(秒)
-  lazyLoadEmbeds: true # 延迟加载嵌入
+  addBlankTarget: true # External links open in new window
+  smoothScroll: true # Smooth scroll
+  addHeadingLevel: true # Heading anchors
+  enhanceCodeBlock: true # Enhanced code blocks
+  enableCodeCopy: true # Code copy button
+  enableCodeFullscreen: true # Code fullscreen button
+  enableLinkEmbed: true # Link card preview
+  enableTweetEmbed: true # Tweet embed
+  enableOGPreview: true # OG preview cards
+  previewCacheTime: 3600 # Preview cache time (seconds)
+  lazyLoadEmbeds: true # Lazy load embeds
 
 # =============================================================================
 # Navigation Routes
-# 导航菜单配置 - 定义顶部导航栏的菜单项
+# Navigation menu configuration - Defines top navigation bar menu items
 # =============================================================================
-# 字段说明：
-#   name: 菜单项显示名称
-#   path: 链接路径（有 children 时可省略，点击展开子菜单）
-#   icon: Iconify 图标标识，格式 "集合:图标名"
-#   children: (可选) 子菜单列表，结构与父级相同
+# Field descriptions:
+#   name: Menu item display name
+#   path: Link path (can be omitted if children exist, click to expand submenu)
+#   icon: Iconify icon identifier, format "collection:icon-name"
+#   children: (optional) Submenu list, same structure as parent
 # -----------------------------------------------------------------------------
-# 图标参考：
+# Icon references:
 #   - Font Awesome 6: https://icon-sets.iconify.design/fa6-solid/
 #   - Remix Icon: https://icon-sets.iconify.design/ri/
 # -----------------------------------------------------------------------------
 navigation:
   - name: Home
     path: /
-    icon: ri:home-heart-fill # 图标
-  # - name: 书摘
+    icon: ri:home-heart-fill # Icon
+  # - name: Reading
   #   path: /reading
   - name: Weekly
     path: /weekly
     icon: ri:newspaper-line
-  - name: Posts # 有子菜单时，path 可省略
+  - name: Posts # When has submenu, path can be omitted
     icon: ri:quill-pen-ai-fill
-    children: # 子菜单列表
+    children: # Submenu list
       - name: Categories
         path: /categories
         icon: ri:grid-fill
@@ -346,142 +346,122 @@ navigation:
     icon: fa6-regular:circle-user
 
 # =============================================================================
-# Christmas/Seasonal Features
-# 圣诞/季节性装饰功能 - 节日期间的特殊视觉效果 后续考虑新增 theme.yaml 来管理
-# =============================================================================
-# enabled: 总开关，设为 false 关闭所有节日效果
-# features: 各功能独立开关
-#   snowfall: 飘雪动画效果
-#   christmasColorScheme: 圣诞主题配色
-#   christmasCoverDecoration: 封面圣诞装饰
-#   christmasHat: 头像添加圣诞帽
-#   readingTimeSnow: 阅读时间旁显示雪花图标
-# snowfall: 飘雪效果参数（影响性能，移动端建议降低）
-#   speed: 下落速度 (0-1)，越大越快
-#   intensity: 雪花密度 (0-1)，越大越密
-#   mobileIntensity: 移动端密度，建议低于桌面端
-#   maxLayers: 最大层数，影响立体感
-#   maxIterations: 最大迭代次数，影响雪花数量
-#   mobileMaxLayers: 移动端最大层数
-#   mobileMaxIterations: 移动端最大迭代次数
-
-# =============================================================================
 # Comment System
 # =============================================================================
-# provider: 评论系统提供商 ('remark42' | 'giscus' | 'waline' | 'none')
-#           设为 'none' 或不设置时禁用评论系统
-# 各提供商配置：
+# provider: Comment system provider ('remark42' | 'giscus' | 'waline' | 'none')
+#           Set to 'none' or leave unset to disable comment system
+# Provider configurations:
 # -----------------------------------------------------------------------------
-#   remark42: 自托管轻量级评论系统 (https://remark42.com/docs/getting-started/installation/)
-#     host: https://comment.example.com/ # Remark42 服务器地址
-#     siteId: your-site-id # 站点 ID
-#   giscus: 基于 GitHub Discussions 的评论系统 (https://giscus.app)（介绍文章 https://zhuanlan.zhihu.com/p/693434928）
-#     repo: GitHub 仓库名 (owner/repo 格式)
-#     repoId: 仓库 ID (从 giscus.app 获取)
-#     category: Discussion 分类名称
-#     categoryId: 分类 ID (从 giscus.app 获取)
-#     mapping: 映射方式 ('pathname' | 'url' | 'title' | 'og:title'……)
-#     reactionsEnabled: 启用 reactions (默认: '1') # 仅支持 '0' | '1'
-#     emitMetadata: 发送元数据 (默认: '0') # 仅支持 '0' | '1'
-#     inputPosition: 输入框位置 ('top' | 'bottom', 默认: 'top')
-#     lang: 语言 (默认: 'zh-CN')
-#     host: 自定义 giscus 主机 (可选) 'https://giscus.app' | '...'
-#     theme: 主题 (可选) 'light' | 'dark' | '...'
-#     loading: 加载方式 (可选) 'lazy' | 'eager';
-#   waline: 简洁安全的评论系统 (https://waline.js.org)
-#     serverURL: Waline 服务端地址 (必填)
-#     lang: 语言 (默认: 'zh-CN')
-#     dark: 暗黑模式支持 (默认: 'html.dark')
-#           - 字符串: CSS 选择器，当该选择器生效时启用暗黑模式
-#           - true: 根据设备自适应
-#           - false: 禁用暗黑模式
-#     meta: 评论者信息字段 (默认: ['nick', 'mail', 'link'])
-#     requiredMeta: 必填字段 (默认: [])
-#     login: 登录模式 ('enable' | 'disable' | 'force', 默认: 'enable')
-#     wordLimit: 评论字数限制
-#           - 单个数字: 最大字数限制
-#           - 数组 [min, max]: 最小和最大字数限制
-#           - 0: 无限制 (默认: 0)
-#     pageSize: 每页评论数 (默认: 10)
-#     imageUploader: 图片上传功能 (默认: false)
-#     highlighter: 代码高亮 (默认: true)
-#     texRenderer: LaTeX 渲染 (默认: false)
-#     search: 搜索功能 (默认: false)
-#     reaction: 文章反应功能
-#           - false: 禁用 (默认)
-#           - true: 启用默认反应
-#           - 数组: 自定义反应图标 URL 列表
-#     emoji: 表情包配置
-#           - false: 禁用表情包
-#           - true: 使用默认表情包
-#           - 数组: 自定义表情包列表 (默认: ['//unpkg.com/@waline/emojis@1.2.0/weibo'])
-#     commentSorting: 评论排序方式 ('latest' | 'oldest' | 'hottest', 默认: 'latest')
-#     noCopyright: 隐藏页脚版权信息 (默认: false)
-#     comment: 评论数统计 (默认: true)
-#     pageview: 页面访问量统计 (默认: true)
-#     recaptchaV3Key: reCAPTCHA v3 Key (可选)
-#     turnstileKey: Cloudflare Turnstile Key (可选)
-#     locale: 自定义语言显示 (可选)
+#   remark42: Self-hosted lightweight comment system (https://remark42.com/docs/getting-started/installation/)
+#     host: https://comment.example.com/ # Remark42 server address
+#     siteId: your-site-id # Site ID
+#   giscus: Comment system based on GitHub Discussions (https://giscus.app) (Introduction: https://zhuanlan.zhihu.com/p/693434928)
+#     repo: GitHub repository name (owner/repo format)
+#     repoId: Repository ID (get from giscus.app)
+#     category: Discussion category name
+#     categoryId: Category ID (get from giscus.app)
+#     mapping: Mapping method ('pathname' | 'url' | 'title' | 'og:title'...)
+#     reactionsEnabled: Enable reactions (default: '1') # Only supports '0' | '1'
+#     emitMetadata: Send metadata (default: '0') # Only supports '0' | '1'
+#     inputPosition: Input box position ('top' | 'bottom', default: 'top')
+#     lang: Language (default: 'zh-CN')
+#     host: Custom giscus host (optional) 'https://giscus.app' | '...'
+#     theme: Theme (optional) 'light' | 'dark' | '...'
+#     loading: Loading method (optional) 'lazy' | 'eager'
+#   waline: Simple and secure comment system (https://waline.js.org)
+#     serverURL: Waline server address (required)
+#     lang: Language (default: 'zh-CN')
+#     dark: Dark mode support (default: 'html.dark')
+#           - String: CSS selector, enables dark mode when selector is active
+#           - true: Auto-adapt based on device
+#           - false: Disable dark mode
+#     meta: Commenter info fields (default: ['nick', 'mail', 'link'])
+#     requiredMeta: Required fields (default: [])
+#     login: Login mode ('enable' | 'disable' | 'force', default: 'enable')
+#     wordLimit: Comment word limit
+#           - Single number: Maximum word limit
+#           - Array [min, max]: Minimum and maximum word limits
+#           - 0: Unlimited (default: 0)
+#     pageSize: Comments per page (default: 10)
+#     imageUploader: Image upload function (default: false)
+#     highlighter: Code highlighting (default: true)
+#     texRenderer: LaTeX rendering (default: false)
+#     search: Search function (default: false)
+#     reaction: Article reaction feature
+#           - false: Disabled (default)
+#           - true: Enable default reactions
+#           - Array: Custom reaction icon URL list
+#     emoji: Emoji pack configuration
+#           - false: Disable emoji pack
+#           - true: Use default emoji pack
+#           - Array: Custom emoji pack list (default: ['//unpkg.com/@waline/emojis@1.2.0/weibo'])
+#     commentSorting: Comment sorting method ('latest' | 'oldest' | 'hottest', default: 'latest')
+#     noCopyright: Hide footer copyright info (default: false)
+#     comment: Comment count statistics (default: true)
+#     pageview: Page view statistics (default: true)
+#     recaptchaV3Key: reCAPTCHA v3 Key (optional)
+#     turnstileKey: Cloudflare Turnstile Key (optional)
+#     locale: Custom language display (optional)
 comment:
   provider: none # 'remark42' | 'giscus' | 'waline' | 'none'
   # remark42:
   #   host: https://comment.example.com/
   #   siteId: your-site-id
   # giscus:
-  #   repo: username/repo              # GitHub 仓库名 (owner/repo 格式)
-  #   repoId: R_kgDOxxxxxx             # 仓库 ID (从 giscus.app 获取)
-  #   category: Announcements          # Discussion 分类名称
-  #   categoryId: DIC_kwDOxxxxxx       # 分类 ID (从 giscus.app 获取)
-  #   mapping: pathname                # 映射方式
-  #   reactionsEnabled: '1'            # 启用 reactions ('0' | '1')
-  #   emitMetadata: '0'                # 发送元数据 ('0' | '1')
-  #   inputPosition: top               # 输入框位置 ('top' | 'bottom')
-  #   lang: zh-CN                      # 语言
+  #   repo: username/repo              # GitHub repository name (owner/repo format)
+  #   repoId: R_kgDOxxxxxx             # Repository ID (get from giscus.app)
+  #   category: Announcements          # Discussion category name
+  #   categoryId: DIC_kwDOxxxxxx       # Category ID (get from giscus.app)
+  #   mapping: pathname                # Mapping method
+  #   reactionsEnabled: '1'            # Enable reactions ('0' | '1')
+  #   emitMetadata: '0'                # Send metadata ('0' | '1')
+  #   inputPosition: top               # Input box position ('top' | 'bottom')
+  #   lang: zh-CN                      # Language
 
   # waline:
-  #   serverURL: https://your-waline.vercel.app  # Waline 服务端地址 (必填)
-  #   lang: zh-CN                      # 语言 (默认: 'zh-CN')
-  #   dark: html.dark                  # 暗黑模式 (默认: 'html.dark')
-  #                                    # 可选: true (自适应) | false (禁用) | CSS选择器字符串
-  #   meta:                            # 评论者信息字段 (默认: ['nick', 'mail', 'link'])
+  #   serverURL: https://your-waline.vercel.app  # Waline server address (required)
+  #   lang: zh-CN                      # Language (default: 'zh-CN')
+  #   dark: html.dark                  # Dark mode (default: 'html.dark')
+  #                                    # Options: true (auto-adapt) | false (disable) | CSS selector string
+  #   meta:                            # Commenter info fields (default: ['nick', 'mail', 'link'])
   #     - nick
   #     - mail
   #     - link
-  #   requiredMeta:                    # 必填字段 (默认: [])
+  #   requiredMeta:                    # Required fields (default: [])
   #     - nick
-  #   login: enable                    # 登录模式 ('enable' | 'disable' | 'force', 默认: 'enable')
-  #   wordLimit: 0                     # 评论字数限制 (0 = 无限制, 默认: 0)
-  #                                    # 可选: 单个数字 | [min, max] 数组
-  #   pageSize: 10                     # 每页评论数 (默认: 10)
-  #   imageUploader: false             # 图片上传功能 (默认: false)
-  #   highlighter: true                # 代码高亮 (默认: true)
-  #   texRenderer: false               # LaTeX 渲染 (默认: false)
-  #   search: false                    # 搜索功能 (默认: false)
-  #   reaction: false                  # 文章反应功能 (默认: false)
-  #                                    # 可选: true | false | 字符串数组 (自定义反应图标)
-  #   emoji: true                      # 表情包配置 (默认: ['//unpkg.com/@waline/emojis@1.2.0/weibo'])
-  #                                    # 可选: true | false | 字符串/对象数组
-  #                                    # 预设表情包: '//unpkg.com/@waline/emojis@1.2.0/weibo'
-  #                                    #           '//unpkg.com/@waline/emojis@1.2.0/alus'
-  #                                    #           '//unpkg.com/@waline/emojis@1.2.0/bilibili'
-  #                                    #           '//unpkg.com/@waline/emojis@1.2.0/qq'
-  #                                    #           '//unpkg.com/@waline/emojis@1.2.0/tieba'
-  #                                    #           '//unpkg.com/@waline/emojis@1.2.0/tw-emoji'
-  #   commentSorting: latest           # 评论排序 ('latest' | 'oldest' | 'hottest', 默认: 'latest')
-  #   noCopyright: false               # 隐藏页脚版权信息 (默认: false)
-  #   comment: true                    # 评论数统计 (默认: true)
-  #   pageview: true                   # 页面访问量统计 (默认: true)
-  #   # recaptchaV3Key: ''             # reCAPTCHA v3 Key (可选)
-  #   # turnstileKey: ''               # Cloudflare Turnstile Key (可选)
-  #   # locale:                        # 自定义语言显示 (可选)
-  #   #   placeholder: '请留言...'      # 自定义输入框占位文本
+  #   login: enable                    # Login mode ('enable' | 'disable' | 'force', default: 'enable')
+  #   wordLimit: 0                     # Comment word limit (0 = unlimited, default: 0)
+  #                                    # Options: single number | [min, max] array
+  #   pageSize: 10                     # Comments per page (default: 10)
+  #   imageUploader: false             # Image upload function (default: false)
+  #   highlighter: true                # Code highlighting (default: true)
+  #   texRenderer: false               # LaTeX rendering (default: false)
+  #   search: false                    # Search function (default: false)
+  #   reaction: false                  # Article reaction feature (default: false)
+  #                                    # Options: true | false | string array (custom reaction icons)
+  #   emoji: true                      # Emoji pack configuration (default: ['//unpkg.com/@waline/emojis@1.2.0/weibo'])
+  #                                    # Options: true | false | string/object array
+  #                                    # Preset emoji packs: '//unpkg.com/@waline/emojis@1.2.0/weibo'
+  #                                    #                     '//unpkg.com/@waline/emojis@1.2.0/alus'
+  #                                    #                     '//unpkg.com/@waline/emojis@1.2.0/bilibili'
+  #                                    #                     '//unpkg.com/@waline/emojis@1.2.0/qq'
+  #                                    #                     '//unpkg.com/@waline/emojis@1.2.0/tieba'
+  #                                    #                     '//unpkg.com/@waline/emojis@1.2.0/tw-emoji'
+  #   commentSorting: latest           # Comment sorting ('latest' | 'oldest' | 'hottest', default: 'latest')
+  #   noCopyright: false               # Hide footer copyright info (default: false)
+  #   comment: true                    # Comment count statistics (default: true)
+  #   pageview: true                   # Page view statistics (default: true)
+  #   # recaptchaV3Key: ''             # reCAPTCHA v3 Key (optional)
+  #   # turnstileKey: ''               # Cloudflare Turnstile Key (optional)
+  #   # locale:                        # Custom language display (optional)
+  #   #   placeholder: 'Please leave a comment...'  # Custom input box placeholder text
 
 # =============================================================================
 # Analytics (Umami)
 # =============================================================================
-# id: Umami 网站 ID
-# endpoint: Umami 服务器地址
-# enabled: 是否启用统计
+# id: Umami website ID
+# endpoint: Umami server address
+# enabled: Whether to enable analytics
 # -----------------------------------------------------------------------------
 analytics:
   umami:
@@ -491,20 +471,21 @@ analytics:
 
 # =============================================================================
 # Christmas/Seasonal Features
+# Consider creating theme.yaml to manage in the future
 # =============================================================================
 christmas:
-  enabled: false # 总开关
-  # features: # 各功能独立开关
-  #   snowfall: true # 飘雪效果
-  #   christmasColorScheme: true # 圣诞配色
-  #   christmasCoverDecoration: true # 封面装饰
-  #   christmasHat: true # 头像圣诞帽
-  #   readingTimeSnow: true # 阅读时间雪花图标
-  # snowfall: # 飘雪参数配置
-  #   speed: 0.5 # 下落速度 (0-1)
-  #   intensity: 0.7 # 雪花密度 (0-1)
-  #   mobileIntensity: 0.4 # 移动端密度（建议较低）
-  #   maxLayers: 6 # 最大层数
-  #   maxIterations: 8 # 最大迭代次数
-  #   mobileMaxLayers: 4 # 移动端最大层数
-  #   mobileMaxIterations: 6 # 移动端最大迭代次数
+  enabled: false # Master switch
+  # features: # Individual feature switches
+  #   snowfall: true # Snowfall effect
+  #   christmasColorScheme: true # Christmas colors
+  #   christmasCoverDecoration: true # Cover decorations
+  #   christmasHat: true # Avatar Santa hat
+  #   readingTimeSnow: true # Reading time snowflake icon
+  # snowfall: # Snowfall parameter configuration
+  #   speed: 0.5 # Fall speed (0-1)
+  #   intensity: 0.7 # Snow density (0-1)
+  #   mobileIntensity: 0.4 # Mobile density (recommended lower)
+  #   maxLayers: 6 # Maximum layers
+  #   maxIterations: 8 # Maximum iterations
+  #   mobileMaxLayers: 4 # Mobile maximum layers
+  #   mobileMaxIterations: 6 # Mobile maximum iterations
